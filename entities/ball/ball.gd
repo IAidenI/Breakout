@@ -1,79 +1,112 @@
 class_name Ball
 extends CharacterBody2D
+## Balle qui rebondit sur les murs, le paddle et les briques.
+##
+## Elle démarre accrochée au paddle et part avec [method launch].[br]
+## L'angle de rebond sur le paddle dépend du point d'impact.
 
-const LAUNCH_ANGLE := 10.0
 
-const SPEED :float = 250.0
-const MAX_BOUNCE_ANGLE :float = 60.0
+#region Constantes
+const _LAUNCH_ANGLE     := 10.0
+const _SPEED            := 250.0
+const _MAX_BOUNCE_ANGLE := 60.0
+const _HOLD_OFFSET      := Vector2(0, -15)
+#endregion
 
+
+#region Etat privé
 enum State { HELD, MOVING }
-var state := State.HELD
-var holder :Node2D
-const HOLD_OFFSET := Vector2(0, -15)
+var _state := State.HELD
+var _holder: Node2D
+#endregion
 
-var is_in_fire :bool = false
 
-func is_moving() -> bool:
-	return true if state == State.MOVING else false
+#region Etat public
+## Si vrai, la balle détruit les briques d'un coup et les traverse sans rebondir.
+var is_on_fire := false
+#endregion
 
-func launch() -> void:
-	if state != State.HELD:
-		return
 
-	state = State.MOVING
-	var angle := randf_range(-LAUNCH_ANGLE, LAUNCH_ANGLE)
-	velocity = Vector2.UP.rotated(deg_to_rad(angle)) * SPEED
-
-func launch_in(direction: Vector2):
-	state = State.MOVING
-	velocity = direction.normalized() * SPEED
-
-func hold_on(new_holder: Node2D) -> void:
-	holder = new_holder
-	state = State.HELD
-
+#region Cycle de vie
 func _physics_process(delta: float) -> void:
-	if state == State.HELD:
-		if holder:
-			global_position = holder.global_position + HOLD_OFFSET
+	# Attend que la balle soit en mouvement
+	if _state == State.HELD:
+		# Se déplace avec le holder si il existe
+		if _holder:
+			global_position = _holder.global_position + _HOLD_OFFSET
 		return
 	
-	# Se déplace selon le vecteur initial
+	# Se déplace et vérifie une possible collision
 	var collision := move_and_collide(velocity * delta)
 	
 	if not collision:
 		return
 	
-	# Rebondit si un obstacl est rencontré
+	# Récupère l'obstacle qui est entré en collision
 	var obstacle := collision.get_collider()
 	
 	# Rebond différent si il s'agit du paddle
 	if obstacle is Paddle:
 		_bounce_on_paddle(obstacle, collision)
 		return
-
+	
 	if obstacle is Brick:
-		if is_in_fire:
+		# Ne rebondit pas et détruit complètement la brique si le powerup FIRE est actif
+		if is_on_fire:
 			obstacle.hit(obstacle.hp)
 			return
-		obstacle.hit(1)
+		obstacle.hit(1) # Sinon enlève simplement 1 point de vie
 	
+	# Rebondit contre l'obstacle
 	velocity = velocity.bounce(collision.get_normal())
+#endregion
 
+
+#region API publique (appelée par les autres scripts)
+## Accroche la balle à un nœud, qu'elle suit jusqu'au prochain [method launch].[br][br]
+## [b]Params[/b][br]
+## - [param holder] : nœud que la balle va suivre.
+func attach_to(holder: Node2D) -> void:
+	_holder = holder
+	_state  = State.HELD
+
+## Lance la balle vers le haut avec un angle aléatoire.
+## Sans effet si la balle est déjà en mouvement.
+func launch() -> void:
+	# Ne fait rien si la balle est déjà en mouvement
+	if _state != State.HELD:
+		return
+
+	# Met la balle en mouvement dans un angle aléatoire compris entre -LAUNCH_ANGLE et LAUNCH_ANGLE
+	_state     = State.MOVING
+	var angle := randf_range(-_LAUNCH_ANGLE, _LAUNCH_ANGLE)
+	velocity   = Vector2.UP.rotated(deg_to_rad(angle)) * _SPEED
+
+## Met la balle en mouvement à vitesse normale, quel que soit son état actuel.[br][br]
+## [b]Params[/b][br]
+## - [param direction] : direction de départ. Seule la direction compte, la longueur est ignorée.
+func launch_in(direction: Vector2) -> void:
+	_state = State.MOVING
+	velocity = direction.normalized() * _SPEED
+
+## Indique si la balle est en mouvement.[br][br]
+## [b]Return[/b][br]
+## [code]true[/code] si la balle bouge, [code]false[/code] si elle est accrochée.
+func is_moving() -> bool:
+	return true if _state == State.MOVING else false
+#endregion
+
+
+#region Logique interne
 func _bounce_on_paddle(paddle: Paddle, collision: KinematicCollision2D) -> void:
 	# Convertit la position global de la collision en un point entre -1 et 1
 	# 	-1 : le point le plus à gauche du paddle
 	# 	 1 : le point le plus à droite du paddle
-	var offset :float = (collision.get_position().x - paddle.global_position.x) / paddle.get_half_width()
-	offset = clamp(offset, -1.0, 1.0)
+	var offset: float = (collision.get_position().x - paddle.global_position.x) / paddle.get_half_width()
+	offset            = clamp(offset, -1.0, 1.0)
 	
-	var angle :float   = deg_to_rad(offset * MAX_BOUNCE_ANGLE)
-	velocity = Vector2.UP.rotated(angle) * velocity.length()
-
-func set_fire(on: bool) -> void:
-	is_in_fire = on
-
-func add_one() -> void:
-	pass
-#	var copy := duplicate()	
-#	get_parent().add_child(copy)
+	# Rebondit différament en fonction du point de collision
+	# Centre du paddle : tout droit. Bords : jusqu'à MAX_BOUNCE_ANGLE de chaque côté.
+	var angle: float = deg_to_rad(offset * _MAX_BOUNCE_ANGLE)
+	velocity         = Vector2.UP.rotated(angle) * velocity.length()
+#endregion

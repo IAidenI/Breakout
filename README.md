@@ -114,6 +114,7 @@ res://
 - [ ] Changer le fond du menu principal
 - [ ] Ajouter des fonts personalisé
 - [ ] Système de choix de la langue
+- [ ] Persistance des paramètres
 
 ## Lancer le projet
 
