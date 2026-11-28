@@ -18,7 +18,7 @@ const _WIDTHS := {
 	Shape.NORMAL: 32.0,
 	Shape.LARGE:  44.0,
 }
-const _CAP_WIDTH    := 4.0      # Largeur d'un bout (gauche ou droite)
+const _CAP_WIDTH    := 4.0   # Largeur d'un bout (gauche ou droite)
 const _MIDDLE_WIDTH := 3.0   # Largeur du milieu dans la texture
 const _SPEED        := 300.0
 #endregion
@@ -76,13 +76,13 @@ func _move_with_mouse(delta: float) -> void:
 
 func _set_witdh(total: float) -> void:
 	var middle := total - 2 * _CAP_WIDTH
-	var half := total / 2
+	var half   := total / 2
 	
 	# Le sprite du milieu fait _MIDDLE_WIDTH px : on l'étire pour combler l'espace entre les embouts
 	$Visual/Middle.scale.x = middle / _MIDDLE_WIDTH
 	
 		# Les sprites sont centrés : on décale chaque embout d'une demi-largeur vers l'intérieur
-	$Visual/Left.position.x = -half + _CAP_WIDTH / 2
+	$Visual/Left.position.x  = -half + _CAP_WIDTH / 2
 	$Visual/Right.position.x = half - _CAP_WIDTH / 2
 	
 	$Hitbox.shape.size.x = total
