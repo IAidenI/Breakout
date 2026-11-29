@@ -9,3 +9,5 @@ builds/
 .DS_Store
 Thumbs.db
 *temp*
+temp/
+*.tmp
