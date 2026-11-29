@@ -12,11 +12,19 @@ enum Slot { NONE, SIZE, FIRE }
 #endregion
 
 
-#region Méthodes virtuelles
+#region Paramètres
+## Icône de la capsule qui tombe, aussi affichée dans le HUD.
 @export var icon: Texture2D
+
+## Nom affiché dans le HUD pendant que l'effet est actif.
 @export var display_name := ""
-@export var duration     := 0.0
-@export var slot         := Slot.NONE
+
+## Durée de l'effet en secondes. 0 = effet instantané, sans timer.
+@export var duration := 0.0
+
+## Catégorie de l'effet : deux effets du même slot ne peuvent pas être actifs en même temps.[br]
+## Laisser à NONE pour un effet instantané.
+@export var slot := Slot.NONE
 #endregion
 
 

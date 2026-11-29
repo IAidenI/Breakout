@@ -1,14 +1,51 @@
 class_name Pause
 extends Control
+## Menu pause, ouvert avec Échap pendant la partie.
+##
+## Met le jeu en pause à l'ouverture et le relance à la fermeture.[br]
+## Pour quitter ou recommencer, il signale le choix du joueur à [Game], qui s'en charge.
 
+
+#region Signaux
+## Émis quand le joueur veut retourner au menu principal.
 signal main_menu_requested
-signal retry_requested
 
+## Émis quand le joueur veut recommencer le niveau depuis le début.
+signal retry_requested
+#endregion
+
+
+#region Cycle de vie
 func _ready() -> void:
 	$Settings.closed.connect(_on_settings_closed)
+#region
 
+
+#region Entrées
+func _unhandled_input(event: InputEvent) -> void:
+	if not event.is_action_pressed("pause"):
+		return
+	
+	if $Settings.visible:
+		_on_settings_closed()
+	else:
+		_pause()
+	get_viewport().set_input_as_handled() # Marque l'entrée comme traitée
+#endregion
+
+
+#region Logique interne
+# Bascule entre pause et jeu. La souris n'est visible qu'en pause, pour cliquer sur le menu.
+func _pause() -> void:
+	get_tree().paused = not get_tree().paused
+	visible = get_tree().paused
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if get_tree().paused else Input.MOUSE_MODE_HIDDEN
+#endregion
+
+
+#region Réaction aux signaux
 func _on_resume_pressed() -> void:
-	pause()
+	_pause()
 
 func _on_retry_button_pressed() -> void:
 	retry_requested.emit()
@@ -23,21 +60,7 @@ func _on_main_menu_button_pressed() -> void:
 func _on_exit_pressed() -> void:
 	get_tree().quit()
 
-func _unhandled_input(event: InputEvent) -> void:
-	if not event.is_action_pressed("pause"):
-		return
-	
-	if $Settings.visible:
-		_on_settings_closed()
-	else:
-		pause()
-	get_viewport().set_input_as_handled()
-
-func pause() -> void:
-	get_tree().paused = not get_tree().paused
-	visible = get_tree().paused
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if get_tree().paused else Input.MOUSE_MODE_HIDDEN
-
 func _on_settings_closed() -> void:
 	$PausePanel.show()
 	$Settings.hide()
+#endregion

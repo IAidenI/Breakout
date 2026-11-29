@@ -1,9 +1,24 @@
 class_name MainMenu
 extends Control
+## Menu principal, premier écran affiché au lancement du jeu.
+##
+## Donne accès à la sélection de niveaux et aux paramètres, ou permet de quitter le jeu.
 
+
+#region Cycle de vie
 func _ready() -> void:
 	$Settings.closed.connect(_on_settings_closed)
+#endregion
 
+
+#region Entrées
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause"):
+		_on_settings_closed()
+#endregion
+
+
+#region Réaction aux signaux
 func _on_new_game_pressed() -> void:
 	PlayerState.reset()
 	SceneManager.goto("level_selector")
@@ -15,10 +30,7 @@ func _on_settings_pressed() -> void:
 func _on_exit_pressed() -> void:
 	get_tree().quit()
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("pause"):
-		_on_settings_closed()
-
 func _on_settings_closed() -> void:
 	$Settings.hide()
 	$MainMenuPanel.show()
+#endregion

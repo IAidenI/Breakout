@@ -1,53 +1,101 @@
 class_name Hud
 extends Control
+## Interface affichée pendant la partie : vies restantes et power-ups actifs.
+##
+## Les cœurs sont créés au démarrage selon [constant PlayerState.MAX_LIVES] et se mettent à jour à chaque changement de vies.[br]
+## Chaque power-up actif affiche son nom et une barre qui se vide jusqu'à la fin de l'effet.
 
-@export var heart_full  :Texture2D
-@export var heart_empty :Texture2D
 
-const HUD_SCALE :int = 3
-@onready var bars: Dictionary[String, TextureProgressBar] = {
+#region Paramètres
+## Texture d'un cœur plein, pour une vie restante.
+@export var heart_full:  Texture2D
+
+## Texture d'un cœur vide, pour une vie perdue.
+@export var heart_empty: Texture2D
+#endregion
+
+
+#region Constantes
+const _HUD_SCALE: int = 3
+#endregion
+
+
+#region Références aux nœuds
+@onready var _bars: Dictionary[String, TextureProgressBar] = {
 	"FIRE": $ActiveEffects/Effects/FireProgressBar,
 	"LARGE": $ActiveEffects/Effects/LargeProgressBar,
 	"SMALL": $ActiveEffects/Effects/SmallProgressBar,
 }
-@onready var labels: Dictionary[String, Label] = {
+@onready var _labels: Dictionary[String, Label] = {
 	"FIRE": $ActiveEffects/Effects/FireLabel,
 	"LARGE": $ActiveEffects/Effects/LargeLabel,
 	"SMALL": $ActiveEffects/Effects/SmallLabel,
 }
-var timers :Dictionary[String, Timer] = {}
+#endregion
 
+
+#region Etats privé
+var _timers: Dictionary[String, Timer] = {}
+#endregion
+
+
+#region Cycle de vie
 func _ready() -> void:
 	for i in PlayerState.MAX_LIVES:
-		var heart := TextureRect.new()
-		heart.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		heart.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		heart.custom_minimum_size = heart_full.get_size() * HUD_SCALE
-		$MarginContainer/Hearts.add_child(heart)
+		_build_heart()
 	
 	PlayerState.lives_changed.connect(_on_lives_changed)
-	_on_lives_changed(PlayerState.lives)
+	_on_lives_changed(PlayerState.lives) # Affiche l'état actuel sans attendre le premier changement de vies
 
+func _process(_delta: float) -> void:
+	for effect_name in _timers:
+		_bars[effect_name].value = _timers[effect_name].time_left
+#endregion
+
+
+#region Logique interne
+# Crée un cœur vide dans la rangée. Sa texture est choisie ensuite par _on_lives_changed.
+func _build_heart() -> void:
+	var heart := TextureRect.new()
+	heart.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	heart.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	heart.custom_minimum_size = heart_full.get_size() * _HUD_SCALE
+	$MarginContainer/Hearts.add_child(heart)
+
+# Affiche ou masque la ligne d'un effet
+func _set_row_visible(effect_name: String, on: bool) -> void:
+	_labels[effect_name].visible = on
+	_bars[effect_name].visible = on
+#endregion
+
+
+#region Réaction aux signaux
+# Les premiers cœurs sont pleins, les suivants vides.
 func _on_lives_changed(lives: int) -> void:
 	var hearts := $MarginContainer/Hearts.get_children()
 	
 	for i in hearts.size():
 		hearts[i].texture = heart_full if i < lives else heart_empty
 
-func _process(_delta: float) -> void:
-	for effect_name in timers:
-		bars[effect_name].value = timers[effect_name].time_left
-
+#region Public
+## Affiche la ligne d'un effet qui vient de démarrer, avec sa barre pleine.[br]
+## Branché sur [signal EffectManager.effect_started].[br][br]
+## [b]Params[/b][br]
+## - [param effect] : effet démarré.[br]
+## - [param timer] : timer de l'effet, lu à chaque frame pour vider la barre.
 func on_effect_started(effect: PowerUpEffect, timer: Timer) -> void:
-	timers[effect.display_name] = timer
-	bars[effect.display_name].max_value = effect.duration
-	set_row_visible(effect.display_name, true)
+	_timers[effect.display_name] = timer
+	_bars[effect.display_name].max_value = effect.duration
+	_set_row_visible(effect.display_name, true)
 
+## Masque la ligne d'un effet terminé.[br]
+## Branché sur [signal EffectManager.effect_ended].[br][br]
+## [b]Params[/b][br]
+## - [param effect] : effet terminé.
 func on_effect_ended(effect: PowerUpEffect) -> void:
-	timers.erase(effect.display_name)
-	bars[effect.display_name].value = 0
-	set_row_visible(effect.display_name, false)
-	
-func set_row_visible(effect_name: String, on: bool) -> void:
-	labels[effect_name].visible = on
-	bars[effect_name].visible = on
+	_timers.erase(effect.display_name)
+	_bars[effect.display_name].value = 0
+	_set_row_visible(effect.display_name, false)
+#endregion
+
+#endregion

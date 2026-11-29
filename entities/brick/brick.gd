@@ -17,7 +17,7 @@ signal destroyed(at: Vector2)
 
 
 #region Enums
-enum Type { FLAT, WIDE, SQUARE }
+enum Type { NONE = -1, FLAT, WIDE, SQUARE }
 #endregion
 
 
