@@ -6,6 +6,8 @@ const MAX_LIVES := 3
 
 var lives := MAX_LIVES:
 	set(value):
+		if value > MAX_LIVES:
+			return
 		lives = value
 		lives_changed.emit(lives)
 
