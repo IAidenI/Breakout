@@ -13,20 +13,20 @@ enum Type { NORMAL, LARGE }
 #endregion
 
 
+#region Constantes
+const _BRICK_ID  := "X"
+const _SQUARE_ID := "S"
+const _VOID_ID   := "."
+const _VALIDATE_CHAR: Array[String] = [ _BRICK_ID, _SQUARE_ID, _VOID_ID ]
+#endregion
+
+
 #region Paramètres
 ## Disposition des briques, une chaîne par ligne et un caractère par case.[br]
 @export var layout: Array[String]
 
 ## Taille des cases de la grille. Définit aussi les briques autorisées dans [member layout].
 @export var type:   Type
-#endregion
-
-
-#region Constantes
-const _BRICK_ID  := "X"
-const _SQUARE_ID := "S"
-const _VOID_ID   := "."
-const _VALIDATE_CHAR: Array[String] = [ _BRICK_ID, _SQUARE_ID, _VOID_ID ]
 #endregion
 
 

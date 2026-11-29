@@ -6,6 +6,10 @@ extends Node2D
 ## Construit les briques d'un [LevelData] avec un [LevelBuilder], sans balle ni paddle actifs.[br]
 ## Deux modes : miniature réduite pour remplir son viewport (cartes de sélection), ou taille réelle placée comme en jeu.
 
+#region Constantes
+const _TOP_MARGIN := 50.0
+#region
+
 
 #region Paramètres
 ## Si activé, réduit le niveau pour qu'il remplisse le viewport et masque l'arène.[br]
@@ -19,11 +23,6 @@ extends Node2D
 		if is_node_ready():
 			_refresh()
 #endregion
-
-
-#region Constantes
-const _TOP_MARGIN := 50.0
-#region
 
 
 #region Cycle de vie

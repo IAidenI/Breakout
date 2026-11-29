@@ -14,6 +14,10 @@ extends Area2D
 signal collected(effect: PowerUpEffect)
 #endregion
 
+#region Constantes
+const _SPEED: float = 100.0
+#endregion
+
 
 #region Paramètres
 ## Effet appliqué quand le paddle attrape la capsule. Définit aussi l'icône affichée.
@@ -22,11 +26,6 @@ signal collected(effect: PowerUpEffect)
 		effect = value
 		if is_node_ready():
 			_refresh()
-#endregion
-
-
-#region Constantes
-const _SPEED: float = 100.0
 #endregion
 
 

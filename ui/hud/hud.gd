@@ -6,17 +6,17 @@ extends Control
 ## Chaque power-up actif affiche son nom et une barre qui se vide jusqu'à la fin de l'effet.
 
 
+#region Constantes
+const _HUD_SCALE: int = 3
+#endregion
+
+
 #region Paramètres
 ## Texture d'un cœur plein, pour une vie restante.
 @export var heart_full:  Texture2D
 
 ## Texture d'un cœur vide, pour une vie perdue.
 @export var heart_empty: Texture2D
-#endregion
-
-
-#region Constantes
-const _HUD_SCALE: int = 3
 #endregion
 
 

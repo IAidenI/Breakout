@@ -1,11 +1,9 @@
 class_name Game
 extends Node2D
-
-
-#region Paramètres
-@export var level: LevelData
-@export var powerup_effects: Array[PowerUpEffect]
-#endregion
+## Scène principale d'une partie : niveau, balles, paddle, power-ups et écrans de fin.
+##
+## Charge le niveau reçu du [code]SceneManager[/code], gère les vies, la victoire et l'apparition des power-ups.[br]
+## Les effets de power-ups reçoivent la partie en paramètre et passent par [member balls] et [member paddle] pour agir.
 
 
 #region Constants
@@ -15,15 +13,27 @@ const _POWERUP_RATE: float = 0.5
 #endregion
 
 
+#region Paramètres
+## Niveau joué quand la scène est lancée seule, sans passer par la sélection de niveaux (pour tester).
+@export var level: LevelData
+
+## Power-ups qui peuvent tomber des briques, tirés au hasard parmi ceux disponibles.
+@export var powerup_effects: Array[PowerUpEffect]
+#endregion
+
+
 #region Références aux nœuds
+## Gestionnaire des balles, utilisé par les effets de power-ups (feu, multi-balles).
 @onready var balls:  BallManager = $Balls
+
+## Paddle du joueur, utilisé par les effets de power-ups (changement de taille).
 @onready var paddle: Paddle = $Arena/Paddle
 #endregion
 
 
 #region Cycle de vie
 func _ready() -> void:
-	if not _load_level():
+	if not _load_level(): 
 		return
 	
 	_connect_signals()
