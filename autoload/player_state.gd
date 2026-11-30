@@ -11,6 +11,11 @@ extends Node
 ## [b]Params[/b][br]
 ## - [param lives] : nouveau nombre de vies.
 signal lives_changed(lives: int)
+
+## Émis à chaque changement du score.[br][br]
+## [b]Params[/b][br]
+## - [param score] : nouveau score.
+signal score_changed(score: int)
 #endregion
 
 
@@ -31,7 +36,10 @@ var lives := MAX_LIVES:
 		lives_changed.emit(lives)
 
 ## Score de la partie en cours.
-var score := 0
+var score := 0:
+	set(value):
+		score = value
+		score_changed.emit(score)
 #endregion
 
 

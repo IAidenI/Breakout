@@ -9,7 +9,7 @@ extends Node2D
 #region Constants
 const _TOP_MARGIN    := 50.0
 const _POWERUP_SCENE := preload("res://entities/powerup/powerup.tscn")
-const _POWERUP_RATE: float = 0.5
+const _POWERUP_RATE: float = 1.0
 #endregion
 
 
@@ -112,6 +112,7 @@ func _spawn_powerup(at: Vector2) -> void:
 
 #region Briques
 func _on_brick_destroyed(at: Vector2) -> void:
+	PlayerState.score += 1
 	if randf() < _POWERUP_RATE:
 		_spawn_powerup(at)
 

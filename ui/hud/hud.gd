@@ -7,7 +7,8 @@ extends Control
 
 
 #region Constantes
-const _HUD_SCALE: int = 3
+const _HUD_SCALE   := 3
+const _SCORE_LABEL := "SCORE : "
 #endregion
 
 
@@ -31,6 +32,8 @@ const _HUD_SCALE: int = 3
 	"LARGE": $ActiveEffects/Effects/LargeLabel,
 	"SMALL": $ActiveEffects/Effects/SmallLabel,
 }
+@onready var _hearts      := $MarginContainer/VBoxContainer/Hearts
+@onready var _score_label := $MarginContainer/VBoxContainer/ScoreLabel
 #endregion
 
 
@@ -46,6 +49,9 @@ func _ready() -> void:
 	
 	PlayerState.lives_changed.connect(_on_lives_changed)
 	_on_lives_changed(PlayerState.lives) # Affiche l'état actuel sans attendre le premier changement de vies
+	
+	PlayerState.score_changed.connect(_on_score_changed)
+	_on_score_changed(PlayerState.score) # Affiche l'état actuel sans attendre le premier changement de score
 
 func _process(_delta: float) -> void:
 	for effect_name in _timers:
@@ -60,7 +66,7 @@ func _build_heart() -> void:
 	heart.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	heart.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	heart.custom_minimum_size = heart_full.get_size() * _HUD_SCALE
-	$MarginContainer/Hearts.add_child(heart)
+	_hearts.add_child(heart)
 
 # Affiche ou masque la ligne d'un effet
 func _set_row_visible(effect_name: String, on: bool) -> void:
@@ -72,10 +78,14 @@ func _set_row_visible(effect_name: String, on: bool) -> void:
 #region Réaction aux signaux
 # Les premiers cœurs sont pleins, les suivants vides.
 func _on_lives_changed(lives: int) -> void:
-	var hearts := $MarginContainer/Hearts.get_children()
+	var hearts := _hearts.get_children()
 	
 	for i in hearts.size():
 		hearts[i].texture = heart_full if i < lives else heart_empty
+
+# Les premiers cœurs sont pleins, les suivants vides.
+func _on_score_changed(score: int) -> void:
+	_score_label.text = _SCORE_LABEL + str(score)
 
 #region Public
 ## Affiche la ligne d'un effet qui vient de démarrer, avec sa barre pleine.[br]

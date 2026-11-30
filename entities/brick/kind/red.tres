@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="BrickKind" format=3 uid="uid://c5d7ior3b7dah"]
+
+[ext_resource type="Script" uid="uid://p3k7b0iv6lo4" path="res://entities/brick/brick_kind.gd" id="1_wr5av"]
+
+[resource]
+script = ExtResource("1_wr5av")
+sprite_row = 4
+points = 75
+metadata/_custom_type_script = "uid://p3k7b0iv6lo4"

@@ -14,7 +14,17 @@ signal main_menu_requested
 #endregion
 
 
+#region Références aux nœuds
+@onready var _score_label := $VictoryPanel/VBoxContainer/ScoreLabel
+#endregion
+
+
 #region Réaction aux signaux
+func _on_visibility_changed() -> void:
+	if visible and is_node_ready():
+		_score_label.text = "YOUR SCORE : " + str(PlayerState.score)
+
+#region Menus
 func _on_new_game_button_pressed() -> void:
 	new_game_requested.emit()
 
@@ -23,4 +33,6 @@ func _on_main_menu_button_pressed() -> void:
 
 func _on_exit_button_pressed() -> void:
 	get_tree().quit()
+#endregion
+
 #endregion

@@ -15,7 +15,7 @@ signal collected(effect: PowerUpEffect)
 #endregion
 
 #region Constantes
-const _SPEED: float = 100.0
+const _SPEED: float = 150.0
 #endregion
 
 

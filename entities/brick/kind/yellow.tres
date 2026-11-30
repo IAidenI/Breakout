@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BrickKind" format=3 uid="uid://b5p25j8k1byl"]
+
+[ext_resource type="Script" uid="uid://p3k7b0iv6lo4" path="res://entities/brick/brick_kind.gd" id="1_fl60t"]
+
+[resource]
+script = ExtResource("1_fl60t")
+sprite_row = 2
+points = 30
+layout_char = "y"
+metadata/_custom_type_script = "uid://p3k7b0iv6lo4"
