@@ -1,3 +1,4 @@
+@tool
 class_name Hud
 extends Control
 ## Interface affichée pendant la partie : vies restantes et power-ups actifs.
@@ -46,6 +47,9 @@ var _timers: Dictionary[String, Timer] = {}
 func _ready() -> void:
 	for i in PlayerState.MAX_LIVES:
 		_build_heart()
+	
+	if Engine.is_editor_hint():
+		return
 	
 	PlayerState.lives_changed.connect(_on_lives_changed)
 	_on_lives_changed(PlayerState.lives) # Affiche l'état actuel sans attendre le premier changement de vies

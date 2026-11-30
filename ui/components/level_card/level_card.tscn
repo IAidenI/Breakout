@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://gn27g03du1hc"]
 
 [ext_resource type="Script" uid="uid://d4ckgppgbtiew" path="res://ui/components/level_card/level_card.gd" id="1_3psl5"]
-[ext_resource type="PackedScene" uid="uid://wfedjqeu2akq" path="res://levels/level_preview.tscn" id="2_cfjwo"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cfjwo"]
 
@@ -16,18 +15,14 @@ script = ExtResource("1_3psl5")
 layout_mode = 2
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="VBoxContainer" unique_id=1604134762]
-custom_minimum_size = Vector2(200, 100)
+custom_minimum_size = Vector2(288, 100)
 layout_mode = 2
 stretch = true
 
 [node name="SubViewport" type="SubViewport" parent="VBoxContainer/SubViewportContainer" unique_id=1254052405]
 handle_input_locally = false
-size = Vector2i(200, 100)
+size = Vector2i(288, 100)
 render_target_update_mode = 4
-
-[node name="LevelPreview" parent="VBoxContainer/SubViewportContainer/SubViewport" unique_id=438801643 instance=ExtResource("2_cfjwo")]
-fit_to_viewport = true
-level = null
 
 [node name="Title" type="Label" parent="VBoxContainer" unique_id=417111376]
 layout_mode = 2

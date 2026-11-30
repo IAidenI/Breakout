@@ -11,82 +11,130 @@ extends StaticBody2D
 #region Signaux
 ## Émis quand la brique est détruite.[br][br]
 ## [b]Params[/b][br]
+## - [param points] : le nombre de point que rapporte la brique.
 ## - [param at] : position globale de la brique, pour y faire apparaître un power-up.
-signal destroyed(at: Vector2)
+signal destroyed(points: int, at: Vector2)
 #endregion
 
 
 #region Enums
-enum Type { NONE = -1, FLAT, WIDE, SQUARE }
+## Forme des cases de la grille.
+enum Shape {
+	RECT,  ## Cases rectangulaires
+	SQUARE ## Cases carrées
+}
+
+## Couleur de la brique : définit sa ligne dans la spritesheet et les points qu'elle rapporte.
+enum Kind {
+	GREY,   ## Brique grise.
+	GREEN,  ## Brique verte.
+	YELLOW, ## Brique jaune.
+	ORANGE, ## Brique orange.
+	RED,    ## Brique rouge.
+	PURPLE, ## Brique violette.
+	STEEL,  ## Brique indestructible.
+}
 #endregion
 
 
 #region Paramètres
-## Type de brique : définit son apparence et ses points de vie.
-@export var type :Type:
+## Forme de la brique : définit son apparence et ses points de vie.
+@export var shape: Shape:
 	set(value):
-		type = value
+		shape = value
 		if is_node_ready():
-			_apply_type()
+			_apply_shape()
+			_apply_kind()
+
+## Type de brique : définit sa couleur et les points qu'elle contients.
+@export var kind: Kind:
+	set(value):
+		kind = value
+		if is_node_ready():
+			_apply_shape()
+			_apply_kind()
 #endregion
 
 
 #region Constantes
-const _TYPE_DATA := {
-	Type.FLAT:   { "region": Rect2(  0, 7, 96,  9), "states": 3 },
-	Type.WIDE:   { "region": Rect2(112, 0, 96, 16), "states": 3 },
-	Type.SQUARE: { "region": Rect2(224, 0, 32, 16), "states": 2 },
+const _RECT_START := Vector2( 0.0,  0.0)
+const _RECT_SIZE  := Vector2(96.0, 16.0)
+
+const _SQUARE_START := Vector2(112.0,  0.0)
+const _SQUARE_SIZE  := Vector2( 32.0, 16.0)
+
+const _SHAPE_DATA := {
+	Shape.RECT:   { "region": Rect2(_RECT_START, _RECT_SIZE),     "states": 3 },
+	Shape.SQUARE: { "region": Rect2(_SQUARE_START, _SQUARE_SIZE), "states": 2 },
+}
+
+const _KIND_DATA := {
+	Kind.GREY:   { "points": 10,  "row": 0, "breakable": true },
+	Kind.GREEN:  { "points": 20,  "row": 1, "breakable": true },
+	Kind.YELLOW: { "points": 30,  "row": 2, "breakable": true },
+	Kind.ORANGE: { "points": 50,  "row": 3, "breakable": true },
+	Kind.RED:    { "points": 75,  "row": 4, "breakable": true },
+	Kind.PURPLE: { "points": 100, "row": 5, "breakable": true },
+	Kind.STEEL:  { "points":   0, "row": 6, "breakable": false },
 }
 #endregion
 
 
 #region Etats public
 ## La vie relative à la brique
-var hp: int = 0
+var hp := 0
+
+## Le nombre de point que donne cette brique lorsqu'elle est détruite
+var points := 0
 #endregion
 
 
 #region Etats privé
-var _max_hp: int        = 0
-var _is_destroyed: bool = false
-#endregion
-
-
-#region Fonctions statiques
-## Renvoie la taille d'une brique selon son type, sans avoir à l'instancier.[br]
-## Utile pour calculer une grille avant de créer les briques.[br][br]
-## [b]Params[/b][br]
-## - [param type] : type de brique dont on veut la taille.[br][br]
-## [b]Return[/b][br]
-## La taille de la brique en pixels, sans le scale du nœud parent.
-static func get_size_for(t: Type) -> Vector2:
-	var data: Dictionary = _TYPE_DATA[t]
-	return Vector2(data["region"].size.x / data["states"], data["region"].size.y)
+var _max_hp       := 0
+var _is_destroyed := false
 #endregion
 
 
 #region Cycle de vie
 func _ready() -> void:
-	_apply_type()
+	_apply_shape()
+	_apply_kind()
 #endregion
 
 
 #region Logique interne
-func _apply_type() -> void:
-	var data: Dictionary = _TYPE_DATA[type]
+func _apply_shape() -> void:
+	var data: Dictionary = _SHAPE_DATA[shape]
+	var size := Vector2(data["region"].size.x / data["states"], data["region"].size.y)
 	
 	_max_hp = data["states"]
 	hp      = _max_hp
 	
-	# Met a jour le visuel en fonction du type choisi
+	# Met a jour le visuel en fonction de la forme choisi
 	$Sprite2D.region_rect = data["region"]
 	$Sprite2D.hframes     = data["states"]
 	$Sprite2D.frame       = 0
 	
-	# Met a jour la hitbox en fonction du type choisi
-	$Hitbox.shape = $Hitbox.shape.duplicate()
-	$Hitbox.shape.size.x = data["region"].size.x / data["states"]
-	$Hitbox.shape.size.y = data["region"].size.y
+	# Met a jour la hitbox en fonction de la forme choisi
+	$Hitbox.shape      = $Hitbox.shape.duplicate()
+	$Hitbox.shape.size = size
+	$Hitbox.position   = size / 2
+
+func _apply_kind() -> void:
+	var kind_data:  Dictionary = _KIND_DATA[kind]
+	var shape_data: Dictionary = _SHAPE_DATA[shape]
+	
+	# Met a jour le visuel en fonction du type choisi
+	var region: Rect2 = shape_data["region"]
+	region.position.y += region.size.y * kind_data["row"]
+	
+	# Une brique incassable n'a qu'une image : on ne garde que la première
+	if not kind_data["breakable"]:
+		region.size.x /= shape_data["states"]
+		$Sprite2D.hframes = 1
+	
+	$Sprite2D.region_rect = region
+	points = kind_data["points"] # Met a jour le nombre de point à donner lors de sa destruction
 #endregion
 
 
@@ -95,6 +143,10 @@ func _apply_type() -> void:
 ## [b]Params[/b][br]
 ## - [param damage] : le montant de dégats à infliger
 func hit(damage: int) -> void:
+	# Les briques incassable sont incassable
+	if not _KIND_DATA[kind]["breakable"]:
+		return
+
 	# Evite de compter 2 fois une brique comme étant détruite
 	if _is_destroyed:
 		return
@@ -105,9 +157,15 @@ func hit(damage: int) -> void:
 		# Détruit et indique aux autres process qu'elle est détruite
 		_is_destroyed = true
 		$Hitbox.set_deferred("disable", true)
-		destroyed.emit(global_position)
+		destroyed.emit(_KIND_DATA[kind]["points"], global_position)
 		queue_free()
 	else:
 		# Met a jour l'affichage
 		$Sprite2D.frame = _max_hp - hp
+
+## Indique si la brique peut être détruite.[br][br]
+## [b]Return[/b][br]
+## [code]false[/code] pour une brique incassable, qui ne compte pas pour finir le niveau.
+func is_breakable() -> bool:
+	return _KIND_DATA[kind]["breakable"]
 #endregion

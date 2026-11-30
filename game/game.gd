@@ -7,18 +7,22 @@ extends Node2D
 
 
 #region Constants
-const _TOP_MARGIN    := 50.0
 const _POWERUP_SCENE := preload("res://entities/powerup/powerup.tscn")
 const _POWERUP_RATE: float = 1.0
 #endregion
 
 
 #region Paramètres
-## Niveau joué quand la scène est lancée seule, sans passer par la sélection de niveaux (pour tester).
-@export var level: LevelData
+## Niveau joué quand la scène est lancée.
+@export var level_scene: PackedScene
 
 ## Power-ups qui peuvent tomber des briques, tirés au hasard parmi ceux disponibles.
 @export var powerup_effects: Array[PowerUpEffect]
+#endregion
+
+
+#region État privé
+var _level: Level
 #endregion
 
 
@@ -33,9 +37,7 @@ const _POWERUP_RATE: float = 1.0
 
 #region Cycle de vie
 func _ready() -> void:
-	if not _load_level(): 
-		return
-	
+	_load_level()
 	_connect_signals()
 	$EffectManager.setup(self)
 	$Balls.spawn_on(paddle)
@@ -54,29 +56,20 @@ func _unhandled_input(event: InputEvent) -> void:
 #region Logique interne
 # Construit le niveau reçu du SceneManager et le centre.
 # Renvoie false si le niveau est invalide.
-func _load_level() -> bool:
+func _load_level() -> void:
 	# Récupère le niveau à charger
-	var chosen: LevelData = SceneManager.get_param("level")
+	var chosen: PackedScene = SceneManager.get_param("level")
 	if chosen:
-		level = chosen
+		level_scene = chosen
 	
-	# Crée le niveau et en vérifiant les erreurs
-	if not level.validate_level():
-		print("Une erreur à été détecté dans le niveau.")
-		return false
-	
-	var level_size: Vector2 = $Bricks.build(level) * $Bricks.scale
-	
-	# Repositionnement du niveau pour le centrer
-	$Bricks.position.x = (get_viewport_rect().size.x - level_size.x) / 2
-	$Bricks.position.y = _TOP_MARGIN
-	return true
+	_level = level_scene.instantiate()
+	$LevelSlot.add_child(_level)
 
 func _connect_signals() -> void:
 	# Partie
 	$Arena/Deadzone.body_entered.connect(_on_deadzone_body_entered)
-	$Bricks.level_cleared.connect(_on_level_cleared)
-	$Bricks.brick_destroyed.connect(_on_brick_destroyed)
+	_level.level_cleared.connect(_on_level_cleared)
+	_level.brick_destroyed.connect(_on_brick_destroyed)
 
 	# Effets -> HUD
 	$EffectManager.effect_started.connect($CanvasLayer/Hud.on_effect_started)
@@ -111,9 +104,9 @@ func _spawn_powerup(at: Vector2) -> void:
 #region Réaction aux signaux
 
 #region Briques
-func _on_brick_destroyed(at: Vector2) -> void:
-	PlayerState.score += 1
-	if randf() < _POWERUP_RATE:
+func _on_brick_destroyed(points: int, at: Vector2) -> void:
+	PlayerState.score += points
+	if randf() < _POWERUP_RATE and not balls.is_fire_active():
 		_spawn_powerup(at)
 
 func _on_powerup_collected(effect: PowerUpEffect) -> void:
@@ -145,7 +138,7 @@ func _on_deadzone_body_entered(body: Node2D) -> void:
 #region Menu
 func _on_retry_requested() -> void:
 	PlayerState.reset()
-	SceneManager.goto("game", { "level": level })
+	SceneManager.goto("game", { "level": level_scene })
 
 func _on_main_menu_requested() -> void:
 	SceneManager.goto("main_menu")

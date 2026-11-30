@@ -1,0 +1,652 @@
+[gd_scene format=3 uid="uid://ckipyssh1805p"]
+
+[ext_resource type="PackedScene" uid="uid://bpqql3gnpieyh" path="res://levels/level_base.tscn" id="1_x8l23"]
+[ext_resource type="PackedScene" uid="uid://bt0dk0t3wdskm" path="res://entities/brick/brick.tscn" id="2_7hgku"]
+
+[node name="Level_05" unique_id=1335221760 instance=ExtResource("1_x8l23")]
+
+[node name="ColumnLeft" type="Node2D" parent="." index="0" unique_id=1079544424]
+
+[node name="Row1" type="Node2D" parent="ColumnLeft" index="0" unique_id=1435378415]
+
+[node name="Brick" parent="ColumnLeft/Row1" index="0" unique_id=1707374838 instance=ExtResource("2_7hgku")]
+position = Vector2(160, 208)
+kind = 1
+
+[node name="Brick2" parent="ColumnLeft/Row1" index="1" unique_id=1823453050 instance=ExtResource("2_7hgku")]
+position = Vector2(192, 208)
+kind = 1
+
+[node name="Row2" type="Node2D" parent="ColumnLeft" index="1" unique_id=1607518157]
+
+[node name="Brick" parent="ColumnLeft/Row2" index="0" unique_id=1470070374 instance=ExtResource("2_7hgku")]
+position = Vector2(160, 192)
+
+[node name="Brick2" parent="ColumnLeft/Row2" index="1" unique_id=392478886 instance=ExtResource("2_7hgku")]
+position = Vector2(192, 192)
+
+[node name="Row3" type="Node2D" parent="ColumnLeft" index="2" unique_id=1341606621]
+
+[node name="Brick" parent="ColumnLeft/Row3" index="0" unique_id=444647733 instance=ExtResource("2_7hgku")]
+position = Vector2(160, 176)
+kind = 1
+
+[node name="Brick2" parent="ColumnLeft/Row3" index="1" unique_id=600126458 instance=ExtResource("2_7hgku")]
+position = Vector2(192, 176)
+kind = 1
+
+[node name="Row4" type="Node2D" parent="ColumnLeft" index="3" unique_id=373812945]
+
+[node name="Brick" parent="ColumnLeft/Row4" index="0" unique_id=728390982 instance=ExtResource("2_7hgku")]
+position = Vector2(160, 160)
+
+[node name="Brick2" parent="ColumnLeft/Row4" index="1" unique_id=1488057644 instance=ExtResource("2_7hgku")]
+position = Vector2(192, 160)
+
+[node name="Row5" type="Node2D" parent="ColumnLeft" index="4" unique_id=1410601529]
+
+[node name="Brick" parent="ColumnLeft/Row5" index="0" unique_id=85144475 instance=ExtResource("2_7hgku")]
+position = Vector2(160, 144)
+kind = 1
+
+[node name="Brick2" parent="ColumnLeft/Row5" index="1" unique_id=184814276 instance=ExtResource("2_7hgku")]
+position = Vector2(192, 144)
+kind = 1
+
+[node name="Row6" type="Node2D" parent="ColumnLeft" index="5" unique_id=480166105]
+
+[node name="Brick" parent="ColumnLeft/Row6" index="0" unique_id=1745978016 instance=ExtResource("2_7hgku")]
+position = Vector2(160, 128)
+
+[node name="Brick2" parent="ColumnLeft/Row6" index="1" unique_id=308121420 instance=ExtResource("2_7hgku")]
+position = Vector2(192, 128)
+
+[node name="ColumnLeft2" type="Node2D" parent="." index="1" unique_id=13976248]
+
+[node name="Row1" type="Node2D" parent="ColumnLeft2" index="0" unique_id=1864706281]
+
+[node name="Brick" parent="ColumnLeft2/Row1" index="0" unique_id=334566555 instance=ExtResource("2_7hgku")]
+position = Vector2(928, 208)
+kind = 1
+
+[node name="Brick2" parent="ColumnLeft2/Row1" index="1" unique_id=1072505091 instance=ExtResource("2_7hgku")]
+position = Vector2(960, 208)
+kind = 1
+
+[node name="Row2" type="Node2D" parent="ColumnLeft2" index="1" unique_id=1831725540]
+
+[node name="Brick" parent="ColumnLeft2/Row2" index="0" unique_id=1703955172 instance=ExtResource("2_7hgku")]
+position = Vector2(928, 192)
+
+[node name="Brick2" parent="ColumnLeft2/Row2" index="1" unique_id=750814047 instance=ExtResource("2_7hgku")]
+position = Vector2(960, 192)
+
+[node name="Row3" type="Node2D" parent="ColumnLeft2" index="2" unique_id=478339762]
+
+[node name="Brick" parent="ColumnLeft2/Row3" index="0" unique_id=1131045887 instance=ExtResource("2_7hgku")]
+position = Vector2(928, 176)
+kind = 1
+
+[node name="Brick2" parent="ColumnLeft2/Row3" index="1" unique_id=900349894 instance=ExtResource("2_7hgku")]
+position = Vector2(960, 176)
+kind = 1
+
+[node name="Row4" type="Node2D" parent="ColumnLeft2" index="3" unique_id=115890286]
+
+[node name="Brick" parent="ColumnLeft2/Row4" index="0" unique_id=1661976971 instance=ExtResource("2_7hgku")]
+position = Vector2(928, 160)
+
+[node name="Brick2" parent="ColumnLeft2/Row4" index="1" unique_id=266231129 instance=ExtResource("2_7hgku")]
+position = Vector2(960, 160)
+
+[node name="Row5" type="Node2D" parent="ColumnLeft2" index="4" unique_id=1036320298]
+
+[node name="Brick" parent="ColumnLeft2/Row5" index="0" unique_id=1562679688 instance=ExtResource("2_7hgku")]
+position = Vector2(928, 144)
+kind = 1
+
+[node name="Brick2" parent="ColumnLeft2/Row5" index="1" unique_id=1817948702 instance=ExtResource("2_7hgku")]
+position = Vector2(960, 144)
+kind = 1
+
+[node name="Row6" type="Node2D" parent="ColumnLeft2" index="5" unique_id=1644905546]
+
+[node name="Brick" parent="ColumnLeft2/Row6" index="0" unique_id=45895626 instance=ExtResource("2_7hgku")]
+position = Vector2(928, 128)
+
+[node name="Brick2" parent="ColumnLeft2/Row6" index="1" unique_id=722170862 instance=ExtResource("2_7hgku")]
+position = Vector2(960, 128)
+
+[node name="Middle" type="Node2D" parent="." index="2" unique_id=1057860007]
+
+[node name="Row1" type="Node2D" parent="Middle" index="0" unique_id=1494747609]
+
+[node name="Brick" parent="Middle/Row1" index="0" unique_id=755409600 instance=ExtResource("2_7hgku")]
+position = Vector2(384, 240)
+kind = 6
+
+[node name="Brick2" parent="Middle/Row1" index="1" unique_id=534717319 instance=ExtResource("2_7hgku")]
+position = Vector2(416, 240)
+kind = 6
+
+[node name="Brick3" parent="Middle/Row1" index="2" unique_id=1778829494 instance=ExtResource("2_7hgku")]
+position = Vector2(448, 240)
+kind = 6
+
+[node name="Brick4" parent="Middle/Row1" index="3" unique_id=593031847 instance=ExtResource("2_7hgku")]
+position = Vector2(480, 240)
+kind = 6
+
+[node name="Brick5" parent="Middle/Row1" index="4" unique_id=2142545316 instance=ExtResource("2_7hgku")]
+position = Vector2(640, 240)
+kind = 6
+
+[node name="Brick6" parent="Middle/Row1" index="5" unique_id=981716673 instance=ExtResource("2_7hgku")]
+position = Vector2(672, 240)
+kind = 6
+
+[node name="Brick7" parent="Middle/Row1" index="6" unique_id=2049657962 instance=ExtResource("2_7hgku")]
+position = Vector2(704, 240)
+kind = 6
+
+[node name="Brick8" parent="Middle/Row1" index="7" unique_id=340003211 instance=ExtResource("2_7hgku")]
+position = Vector2(736, 240)
+kind = 6
+
+[node name="Row2" type="Node2D" parent="Middle" index="1" unique_id=288816881]
+
+[node name="Brick" parent="Middle/Row2" index="0" unique_id=490999843 instance=ExtResource("2_7hgku")]
+position = Vector2(384, 224)
+shape = 1
+kind = 6
+
+[node name="Brick2" parent="Middle/Row2" index="1" unique_id=441533311 instance=ExtResource("2_7hgku")]
+position = Vector2(400, 224)
+kind = 4
+
+[node name="Brick3" parent="Middle/Row2" index="2" unique_id=1198248649 instance=ExtResource("2_7hgku")]
+position = Vector2(432, 224)
+kind = 4
+
+[node name="Brick4" parent="Middle/Row2" index="3" unique_id=1828952620 instance=ExtResource("2_7hgku")]
+position = Vector2(464, 224)
+kind = 4
+
+[node name="Brick5" parent="Middle/Row2" index="4" unique_id=1293154995 instance=ExtResource("2_7hgku")]
+position = Vector2(496, 224)
+kind = 4
+
+[node name="Brick6" parent="Middle/Row2" index="5" unique_id=349852146 instance=ExtResource("2_7hgku")]
+position = Vector2(528, 224)
+kind = 4
+
+[node name="Brick7" parent="Middle/Row2" index="6" unique_id=823528947 instance=ExtResource("2_7hgku")]
+position = Vector2(560, 224)
+kind = 4
+
+[node name="Brick8" parent="Middle/Row2" index="7" unique_id=1806063600 instance=ExtResource("2_7hgku")]
+position = Vector2(592, 224)
+kind = 4
+
+[node name="Brick9" parent="Middle/Row2" index="8" unique_id=1165380294 instance=ExtResource("2_7hgku")]
+position = Vector2(624, 224)
+kind = 4
+
+[node name="Brick10" parent="Middle/Row2" index="9" unique_id=943454248 instance=ExtResource("2_7hgku")]
+position = Vector2(656, 224)
+kind = 4
+
+[node name="Brick11" parent="Middle/Row2" index="10" unique_id=660456622 instance=ExtResource("2_7hgku")]
+position = Vector2(688, 224)
+kind = 4
+
+[node name="Brick12" parent="Middle/Row2" index="11" unique_id=1072104512 instance=ExtResource("2_7hgku")]
+position = Vector2(720, 224)
+kind = 4
+
+[node name="Brick13" parent="Middle/Row2" index="12" unique_id=1601075641 instance=ExtResource("2_7hgku")]
+position = Vector2(752, 224)
+shape = 1
+kind = 6
+
+[node name="Row3" type="Node2D" parent="Middle" index="2" unique_id=79085567]
+
+[node name="Brick" parent="Middle/Row3" index="0" unique_id=651200955 instance=ExtResource("2_7hgku")]
+position = Vector2(384, 208)
+shape = 1
+kind = 6
+
+[node name="Brick2" parent="Middle/Row3" index="1" unique_id=1289518739 instance=ExtResource("2_7hgku")]
+position = Vector2(400, 208)
+kind = 4
+
+[node name="Brick3" parent="Middle/Row3" index="2" unique_id=245910483 instance=ExtResource("2_7hgku")]
+position = Vector2(432, 208)
+kind = 4
+
+[node name="Brick4" parent="Middle/Row3" index="3" unique_id=2048358012 instance=ExtResource("2_7hgku")]
+position = Vector2(464, 208)
+kind = 4
+
+[node name="Brick5" parent="Middle/Row3" index="4" unique_id=407875972 instance=ExtResource("2_7hgku")]
+position = Vector2(496, 208)
+kind = 4
+
+[node name="Brick6" parent="Middle/Row3" index="5" unique_id=1375550160 instance=ExtResource("2_7hgku")]
+position = Vector2(528, 208)
+kind = 4
+
+[node name="Brick7" parent="Middle/Row3" index="6" unique_id=490776401 instance=ExtResource("2_7hgku")]
+position = Vector2(560, 208)
+kind = 4
+
+[node name="Brick8" parent="Middle/Row3" index="7" unique_id=914687380 instance=ExtResource("2_7hgku")]
+position = Vector2(592, 208)
+kind = 4
+
+[node name="Brick9" parent="Middle/Row3" index="8" unique_id=1516557927 instance=ExtResource("2_7hgku")]
+position = Vector2(624, 208)
+kind = 4
+
+[node name="Brick10" parent="Middle/Row3" index="9" unique_id=1176527791 instance=ExtResource("2_7hgku")]
+position = Vector2(656, 208)
+kind = 4
+
+[node name="Brick11" parent="Middle/Row3" index="10" unique_id=2106567776 instance=ExtResource("2_7hgku")]
+position = Vector2(688, 208)
+kind = 4
+
+[node name="Brick12" parent="Middle/Row3" index="11" unique_id=387109174 instance=ExtResource("2_7hgku")]
+position = Vector2(720, 208)
+kind = 4
+
+[node name="Brick13" parent="Middle/Row3" index="12" unique_id=1785541393 instance=ExtResource("2_7hgku")]
+position = Vector2(752, 208)
+shape = 1
+kind = 6
+
+[node name="Row4" type="Node2D" parent="Middle" index="3" unique_id=1625709739]
+
+[node name="Brick" parent="Middle/Row4" index="0" unique_id=675376590 instance=ExtResource("2_7hgku")]
+position = Vector2(384, 192)
+shape = 1
+kind = 6
+
+[node name="Brick2" parent="Middle/Row4" index="1" unique_id=599435838 instance=ExtResource("2_7hgku")]
+position = Vector2(400, 192)
+kind = 5
+
+[node name="Brick3" parent="Middle/Row4" index="2" unique_id=863110021 instance=ExtResource("2_7hgku")]
+position = Vector2(432, 192)
+kind = 5
+
+[node name="Brick4" parent="Middle/Row4" index="3" unique_id=2059097504 instance=ExtResource("2_7hgku")]
+position = Vector2(464, 192)
+kind = 5
+
+[node name="Brick5" parent="Middle/Row4" index="4" unique_id=639200937 instance=ExtResource("2_7hgku")]
+position = Vector2(496, 192)
+kind = 5
+
+[node name="Brick6" parent="Middle/Row4" index="5" unique_id=895604501 instance=ExtResource("2_7hgku")]
+position = Vector2(528, 192)
+kind = 5
+
+[node name="Brick7" parent="Middle/Row4" index="6" unique_id=226464752 instance=ExtResource("2_7hgku")]
+position = Vector2(560, 192)
+kind = 5
+
+[node name="Brick8" parent="Middle/Row4" index="7" unique_id=1782896518 instance=ExtResource("2_7hgku")]
+position = Vector2(592, 192)
+kind = 5
+
+[node name="Brick9" parent="Middle/Row4" index="8" unique_id=226966512 instance=ExtResource("2_7hgku")]
+position = Vector2(624, 192)
+kind = 5
+
+[node name="Brick10" parent="Middle/Row4" index="9" unique_id=2004613980 instance=ExtResource("2_7hgku")]
+position = Vector2(656, 192)
+kind = 5
+
+[node name="Brick11" parent="Middle/Row4" index="10" unique_id=1291323037 instance=ExtResource("2_7hgku")]
+position = Vector2(688, 192)
+kind = 5
+
+[node name="Brick12" parent="Middle/Row4" index="11" unique_id=164381927 instance=ExtResource("2_7hgku")]
+position = Vector2(720, 192)
+kind = 5
+
+[node name="Brick13" parent="Middle/Row4" index="12" unique_id=1644541951 instance=ExtResource("2_7hgku")]
+position = Vector2(752, 192)
+shape = 1
+kind = 6
+
+[node name="Row5" type="Node2D" parent="Middle" index="4" unique_id=409848427]
+
+[node name="Brick" parent="Middle/Row5" index="0" unique_id=1368747991 instance=ExtResource("2_7hgku")]
+position = Vector2(384, 176)
+shape = 1
+kind = 6
+
+[node name="Brick2" parent="Middle/Row5" index="1" unique_id=32915168 instance=ExtResource("2_7hgku")]
+position = Vector2(400, 176)
+kind = 5
+
+[node name="Brick3" parent="Middle/Row5" index="2" unique_id=1500297409 instance=ExtResource("2_7hgku")]
+position = Vector2(432, 176)
+kind = 5
+
+[node name="Brick4" parent="Middle/Row5" index="3" unique_id=800503544 instance=ExtResource("2_7hgku")]
+position = Vector2(464, 176)
+kind = 5
+
+[node name="Brick5" parent="Middle/Row5" index="4" unique_id=492800103 instance=ExtResource("2_7hgku")]
+position = Vector2(496, 176)
+kind = 5
+
+[node name="Brick6" parent="Middle/Row5" index="5" unique_id=372830616 instance=ExtResource("2_7hgku")]
+position = Vector2(528, 176)
+kind = 5
+
+[node name="Brick7" parent="Middle/Row5" index="6" unique_id=853126692 instance=ExtResource("2_7hgku")]
+position = Vector2(560, 176)
+kind = 5
+
+[node name="Brick8" parent="Middle/Row5" index="7" unique_id=1032306036 instance=ExtResource("2_7hgku")]
+position = Vector2(592, 176)
+kind = 5
+
+[node name="Brick9" parent="Middle/Row5" index="8" unique_id=1410938859 instance=ExtResource("2_7hgku")]
+position = Vector2(624, 176)
+kind = 5
+
+[node name="Brick10" parent="Middle/Row5" index="9" unique_id=1134049413 instance=ExtResource("2_7hgku")]
+position = Vector2(656, 176)
+kind = 5
+
+[node name="Brick11" parent="Middle/Row5" index="10" unique_id=1563581978 instance=ExtResource("2_7hgku")]
+position = Vector2(688, 176)
+kind = 5
+
+[node name="Brick12" parent="Middle/Row5" index="11" unique_id=721907658 instance=ExtResource("2_7hgku")]
+position = Vector2(720, 176)
+kind = 5
+
+[node name="Brick13" parent="Middle/Row5" index="12" unique_id=200043912 instance=ExtResource("2_7hgku")]
+position = Vector2(752, 176)
+shape = 1
+kind = 6
+
+[node name="Row6" type="Node2D" parent="Middle" index="5" unique_id=230751652]
+
+[node name="Brick" parent="Middle/Row6" index="0" unique_id=1451616779 instance=ExtResource("2_7hgku")]
+position = Vector2(384, 160)
+shape = 1
+kind = 6
+
+[node name="Brick2" parent="Middle/Row6" index="1" unique_id=1453687385 instance=ExtResource("2_7hgku")]
+position = Vector2(400, 160)
+kind = 5
+
+[node name="Brick3" parent="Middle/Row6" index="2" unique_id=1126899407 instance=ExtResource("2_7hgku")]
+position = Vector2(432, 160)
+kind = 5
+
+[node name="Brick4" parent="Middle/Row6" index="3" unique_id=164300825 instance=ExtResource("2_7hgku")]
+position = Vector2(464, 160)
+kind = 5
+
+[node name="Brick5" parent="Middle/Row6" index="4" unique_id=1246969188 instance=ExtResource("2_7hgku")]
+position = Vector2(496, 160)
+kind = 5
+
+[node name="Brick6" parent="Middle/Row6" index="5" unique_id=1608410485 instance=ExtResource("2_7hgku")]
+position = Vector2(528, 160)
+kind = 5
+
+[node name="Brick7" parent="Middle/Row6" index="6" unique_id=1550417496 instance=ExtResource("2_7hgku")]
+position = Vector2(560, 160)
+kind = 5
+
+[node name="Brick8" parent="Middle/Row6" index="7" unique_id=1621667751 instance=ExtResource("2_7hgku")]
+position = Vector2(592, 160)
+kind = 5
+
+[node name="Brick9" parent="Middle/Row6" index="8" unique_id=1046895140 instance=ExtResource("2_7hgku")]
+position = Vector2(624, 160)
+kind = 5
+
+[node name="Brick10" parent="Middle/Row6" index="9" unique_id=41535858 instance=ExtResource("2_7hgku")]
+position = Vector2(656, 160)
+kind = 5
+
+[node name="Brick11" parent="Middle/Row6" index="10" unique_id=349013263 instance=ExtResource("2_7hgku")]
+position = Vector2(688, 160)
+kind = 5
+
+[node name="Brick12" parent="Middle/Row6" index="11" unique_id=1493430560 instance=ExtResource("2_7hgku")]
+position = Vector2(720, 160)
+kind = 5
+
+[node name="Brick13" parent="Middle/Row6" index="12" unique_id=2118835036 instance=ExtResource("2_7hgku")]
+position = Vector2(752, 160)
+shape = 1
+kind = 6
+
+[node name="Row7" type="Node2D" parent="Middle" index="6" unique_id=624642545]
+
+[node name="Brick" parent="Middle/Row7" index="0" unique_id=1962549565 instance=ExtResource("2_7hgku")]
+position = Vector2(384, 144)
+shape = 1
+kind = 6
+
+[node name="Brick2" parent="Middle/Row7" index="1" unique_id=1474331448 instance=ExtResource("2_7hgku")]
+position = Vector2(400, 144)
+kind = 5
+
+[node name="Brick3" parent="Middle/Row7" index="2" unique_id=583556228 instance=ExtResource("2_7hgku")]
+position = Vector2(432, 144)
+kind = 5
+
+[node name="Brick4" parent="Middle/Row7" index="3" unique_id=1609800095 instance=ExtResource("2_7hgku")]
+position = Vector2(464, 144)
+kind = 5
+
+[node name="Brick5" parent="Middle/Row7" index="4" unique_id=345239003 instance=ExtResource("2_7hgku")]
+position = Vector2(496, 144)
+kind = 5
+
+[node name="Brick6" parent="Middle/Row7" index="5" unique_id=591332370 instance=ExtResource("2_7hgku")]
+position = Vector2(528, 144)
+kind = 5
+
+[node name="Brick7" parent="Middle/Row7" index="6" unique_id=1245226259 instance=ExtResource("2_7hgku")]
+position = Vector2(560, 144)
+kind = 5
+
+[node name="Brick8" parent="Middle/Row7" index="7" unique_id=74578344 instance=ExtResource("2_7hgku")]
+position = Vector2(592, 144)
+kind = 5
+
+[node name="Brick9" parent="Middle/Row7" index="8" unique_id=730302638 instance=ExtResource("2_7hgku")]
+position = Vector2(624, 144)
+kind = 5
+
+[node name="Brick10" parent="Middle/Row7" index="9" unique_id=2043901898 instance=ExtResource("2_7hgku")]
+position = Vector2(656, 144)
+kind = 5
+
+[node name="Brick11" parent="Middle/Row7" index="10" unique_id=1019281333 instance=ExtResource("2_7hgku")]
+position = Vector2(688, 144)
+kind = 5
+
+[node name="Brick12" parent="Middle/Row7" index="11" unique_id=1379890336 instance=ExtResource("2_7hgku")]
+position = Vector2(720, 144)
+kind = 5
+
+[node name="Brick13" parent="Middle/Row7" index="12" unique_id=1842987860 instance=ExtResource("2_7hgku")]
+position = Vector2(752, 144)
+shape = 1
+kind = 6
+
+[node name="Row8" type="Node2D" parent="Middle" index="7" unique_id=198139096]
+
+[node name="Brick" parent="Middle/Row8" index="0" unique_id=197867209 instance=ExtResource("2_7hgku")]
+position = Vector2(384, 128)
+shape = 1
+kind = 6
+
+[node name="Brick2" parent="Middle/Row8" index="1" unique_id=1147715617 instance=ExtResource("2_7hgku")]
+position = Vector2(400, 128)
+kind = 4
+
+[node name="Brick3" parent="Middle/Row8" index="2" unique_id=949511518 instance=ExtResource("2_7hgku")]
+position = Vector2(432, 128)
+kind = 4
+
+[node name="Brick4" parent="Middle/Row8" index="3" unique_id=1051635261 instance=ExtResource("2_7hgku")]
+position = Vector2(464, 128)
+kind = 4
+
+[node name="Brick5" parent="Middle/Row8" index="4" unique_id=1983286918 instance=ExtResource("2_7hgku")]
+position = Vector2(496, 128)
+kind = 4
+
+[node name="Brick6" parent="Middle/Row8" index="5" unique_id=439762292 instance=ExtResource("2_7hgku")]
+position = Vector2(528, 128)
+kind = 4
+
+[node name="Brick7" parent="Middle/Row8" index="6" unique_id=1233713514 instance=ExtResource("2_7hgku")]
+position = Vector2(560, 128)
+kind = 4
+
+[node name="Brick8" parent="Middle/Row8" index="7" unique_id=1476840565 instance=ExtResource("2_7hgku")]
+position = Vector2(592, 128)
+kind = 4
+
+[node name="Brick9" parent="Middle/Row8" index="8" unique_id=1108428913 instance=ExtResource("2_7hgku")]
+position = Vector2(624, 128)
+kind = 4
+
+[node name="Brick10" parent="Middle/Row8" index="9" unique_id=236909033 instance=ExtResource("2_7hgku")]
+position = Vector2(656, 128)
+kind = 4
+
+[node name="Brick11" parent="Middle/Row8" index="10" unique_id=1725032311 instance=ExtResource("2_7hgku")]
+position = Vector2(688, 128)
+kind = 4
+
+[node name="Brick12" parent="Middle/Row8" index="11" unique_id=82936375 instance=ExtResource("2_7hgku")]
+position = Vector2(720, 128)
+kind = 4
+
+[node name="Brick13" parent="Middle/Row8" index="12" unique_id=963250648 instance=ExtResource("2_7hgku")]
+position = Vector2(752, 128)
+shape = 1
+kind = 6
+
+[node name="Row9" type="Node2D" parent="Middle" index="8" unique_id=1295450309]
+
+[node name="Brick" parent="Middle/Row9" index="0" unique_id=1857124909 instance=ExtResource("2_7hgku")]
+position = Vector2(384, 112)
+shape = 1
+kind = 6
+
+[node name="Brick2" parent="Middle/Row9" index="1" unique_id=1894782486 instance=ExtResource("2_7hgku")]
+position = Vector2(400, 112)
+kind = 4
+
+[node name="Brick3" parent="Middle/Row9" index="2" unique_id=850215870 instance=ExtResource("2_7hgku")]
+position = Vector2(432, 112)
+kind = 4
+
+[node name="Brick4" parent="Middle/Row9" index="3" unique_id=509864061 instance=ExtResource("2_7hgku")]
+position = Vector2(464, 112)
+kind = 4
+
+[node name="Brick5" parent="Middle/Row9" index="4" unique_id=972078162 instance=ExtResource("2_7hgku")]
+position = Vector2(496, 112)
+kind = 4
+
+[node name="Brick6" parent="Middle/Row9" index="5" unique_id=345681149 instance=ExtResource("2_7hgku")]
+position = Vector2(528, 112)
+kind = 4
+
+[node name="Brick7" parent="Middle/Row9" index="6" unique_id=945908783 instance=ExtResource("2_7hgku")]
+position = Vector2(560, 112)
+kind = 4
+
+[node name="Brick8" parent="Middle/Row9" index="7" unique_id=2113636952 instance=ExtResource("2_7hgku")]
+position = Vector2(592, 112)
+kind = 4
+
+[node name="Brick9" parent="Middle/Row9" index="8" unique_id=1916334764 instance=ExtResource("2_7hgku")]
+position = Vector2(624, 112)
+kind = 4
+
+[node name="Brick10" parent="Middle/Row9" index="9" unique_id=729007163 instance=ExtResource("2_7hgku")]
+position = Vector2(656, 112)
+kind = 4
+
+[node name="Brick11" parent="Middle/Row9" index="10" unique_id=1516929159 instance=ExtResource("2_7hgku")]
+position = Vector2(688, 112)
+kind = 4
+
+[node name="Brick12" parent="Middle/Row9" index="11" unique_id=1695759678 instance=ExtResource("2_7hgku")]
+position = Vector2(720, 112)
+kind = 4
+
+[node name="Brick13" parent="Middle/Row9" index="12" unique_id=248381004 instance=ExtResource("2_7hgku")]
+position = Vector2(752, 112)
+shape = 1
+kind = 6
+
+[node name="Row10" type="Node2D" parent="Middle" index="9" unique_id=828588007]
+
+[node name="Brick" parent="Middle/Row10" index="0" unique_id=514676239 instance=ExtResource("2_7hgku")]
+position = Vector2(384, 96)
+kind = 6
+
+[node name="Brick2" parent="Middle/Row10" index="1" unique_id=324244543 instance=ExtResource("2_7hgku")]
+position = Vector2(416, 96)
+kind = 6
+
+[node name="Brick3" parent="Middle/Row10" index="2" unique_id=1584750612 instance=ExtResource("2_7hgku")]
+position = Vector2(448, 96)
+kind = 6
+
+[node name="Brick4" parent="Middle/Row10" index="3" unique_id=281322994 instance=ExtResource("2_7hgku")]
+position = Vector2(480, 96)
+kind = 6
+
+[node name="Brick5" parent="Middle/Row10" index="4" unique_id=2054402116 instance=ExtResource("2_7hgku")]
+position = Vector2(512, 96)
+kind = 6
+
+[node name="Brick6" parent="Middle/Row10" index="5" unique_id=1619486671 instance=ExtResource("2_7hgku")]
+position = Vector2(544, 96)
+kind = 6
+
+[node name="Brick7" parent="Middle/Row10" index="6" unique_id=72851159 instance=ExtResource("2_7hgku")]
+position = Vector2(576, 96)
+kind = 6
+
+[node name="Brick8" parent="Middle/Row10" index="7" unique_id=1421824136 instance=ExtResource("2_7hgku")]
+position = Vector2(608, 96)
+kind = 6
+
+[node name="Brick9" parent="Middle/Row10" index="8" unique_id=1090375019 instance=ExtResource("2_7hgku")]
+position = Vector2(640, 96)
+kind = 6
+
+[node name="Brick10" parent="Middle/Row10" index="9" unique_id=645892451 instance=ExtResource("2_7hgku")]
+position = Vector2(672, 96)
+kind = 6
+
+[node name="Brick11" parent="Middle/Row10" index="10" unique_id=1940425976 instance=ExtResource("2_7hgku")]
+position = Vector2(704, 96)
+kind = 6
+
+[node name="Brick12" parent="Middle/Row10" index="11" unique_id=85561598 instance=ExtResource("2_7hgku")]
+position = Vector2(736, 96)
+kind = 6

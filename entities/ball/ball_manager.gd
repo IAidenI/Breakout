@@ -70,6 +70,12 @@ func count_remaining(excluding: Node) -> int:
 	return get_children().filter(
 		func(ball: Ball): return ball != excluding and not ball.is_queued_for_deletion()
 	).size()
+
+## Indique si l'effet de feu est actif ou non.
+## [b]Return[/b][br]
+## [code]true[/code] si la balle est en feu, [code]false[/code] si elle ne l'est pas.
+func is_fire_active() -> bool:
+	return _fire
 #endregion
  
  

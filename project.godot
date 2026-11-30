@@ -26,6 +26,10 @@ Settings="*uid://ketccla7vo22"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[global_group]
+
+bricks=""
+
 [input]
 
 pause={

@@ -52,7 +52,7 @@ func _physics_process(delta: float) -> void:
 	
 	if obstacle is Brick:
 		# Ne rebondit pas et détruit complètement la brique si le powerup FIRE est actif
-		if is_on_fire:
+		if is_on_fire and obstacle.is_breakable():
 			obstacle.hit(obstacle.hp)
 			return
 		obstacle.hit(1) # Sinon enlève simplement 1 point de vie

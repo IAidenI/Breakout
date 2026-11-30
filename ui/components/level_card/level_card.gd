@@ -22,11 +22,16 @@ extends PanelContainer
 			_update()
 
 ## Niveau affiché dans l'aperçu et lancé au clic sur le bouton.
-@export var level :LevelData:
+@export var level :PackedScene:
 	set(value):
 		level = value
 		if is_node_ready():
 			_update()
+#endregion
+
+
+#region Références aux nœuds
+@onready var _viewport: SubViewport = $VBoxContainer/SubViewportContainer/SubViewport
 #endregion
 
 
@@ -40,7 +45,25 @@ func _ready() -> void:
 func _update() -> void:
 	$VBoxContainer/Title.text = title
 	$VBoxContainer/SelectButton.text = button_text
-	$VBoxContainer/SubViewportContainer/SubViewport/LevelPreview.level = level
+	_update_preview()
+
+# Remplace la miniature par une instance du niveau, zoomée sur la zone qui peut contenir des briques.
+func _update_preview() -> void:
+	for child in _viewport.get_children():
+		child.queue_free()
+	if level == null:
+		return
+
+	var preview := level.instantiate()
+	preview.process_mode = Node.PROCESS_MODE_DISABLED
+
+	# La deadzone ne contient jamais de briques : seule la zone au-dessus est affichée
+	var area  := Vector2(ProjectSettings.get_setting("display/window/size/viewport_width"), Level.DEAD_ZONE_TOP)
+	var ratio := minf(_viewport.size.x / area.x, _viewport.size.y / area.y)
+	preview.scale    = Vector2(ratio, ratio)
+	preview.position = (Vector2(_viewport.size) - area * ratio) / 2
+
+	_viewport.add_child(preview)
 #endregion
 
 
