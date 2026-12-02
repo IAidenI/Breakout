@@ -1,3 +1,4 @@
+@tool
 class_name MainMenu
 extends Control
 ## Menu principal, premier écran affiché au lancement du jeu.
@@ -7,6 +8,11 @@ extends Control
 
 #region Cycle de vie
 func _ready() -> void:
+	$Background.bricks(true)
+	
+	if Engine.is_editor_hint():
+		return
+	
 	$Settings.closed.connect(_on_settings_closed)
 #endregion
 

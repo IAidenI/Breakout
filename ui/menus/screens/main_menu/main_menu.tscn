@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://cymp1etbckf10" path="res://ui/menus/screens/main_menu/main_menu.gd" id="1_1swfw"]
 [ext_resource type="PackedScene" uid="uid://ccusxc7mplqlp" path="res://ui/menus/screens/settings/settings.tscn" id="2_3np11"]
+[ext_resource type="PackedScene" uid="uid://c2d3o5h5s8ak7" path="res://ui/components/background/Background.tscn" id="2_32qto"]
+[ext_resource type="PackedScene" uid="uid://dd03gg43jjjqp" path="res://ui/components/buttons/menu_action_button/menu_action_button.tscn" id="2_75u43"]
+[ext_resource type="PackedScene" uid="uid://bkpgn4wylsfsn" path="res://ui/components/label/rainbow_title/RainbowTitle.tscn" id="2_lbyt6"]
 
 [node name="MainMenu" type="Control" unique_id=43607313]
 layout_mode = 3
@@ -11,6 +14,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_1swfw")
+
+[node name="Background" parent="." unique_id=226866023 instance=ExtResource("2_32qto")]
+layout_mode = 1
 
 [node name="MainMenuPanel" type="CenterContainer" parent="." unique_id=729461103]
 layout_mode = 1
@@ -22,22 +28,26 @@ grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MainMenuPanel" unique_id=824133219]
 layout_mode = 2
+theme_override_constants/separation = 60
 
-[node name="Title" type="Label" parent="MainMenuPanel/VBoxContainer" unique_id=588087562]
+[node name="Title" parent="MainMenuPanel/VBoxContainer" unique_id=1922579256 instance=ExtResource("2_lbyt6")]
+custom_minimum_size = Vector2(611, 151)
 layout_mode = 2
-theme_override_font_sizes/font_size = 50
 text = "BREAKOUT"
-horizontal_alignment = 1
 
-[node name="NewGameButton" type="Button" parent="MainMenuPanel/VBoxContainer" unique_id=306578832]
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMenuPanel/VBoxContainer" unique_id=108006455]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="NewGame" parent="MainMenuPanel/VBoxContainer/VBoxContainer" unique_id=754692040 instance=ExtResource("2_75u43")]
 layout_mode = 2
 text = "NEW GAME"
 
-[node name="Settings" type="Button" parent="MainMenuPanel/VBoxContainer" unique_id=690010418]
+[node name="Settings" parent="MainMenuPanel/VBoxContainer/VBoxContainer" unique_id=951669212 instance=ExtResource("2_75u43")]
 layout_mode = 2
 text = "SETTINGS"
 
-[node name="ExitButton" type="Button" parent="MainMenuPanel/VBoxContainer" unique_id=1857111771]
+[node name="Exit" parent="MainMenuPanel/VBoxContainer/VBoxContainer" unique_id=86311599 instance=ExtResource("2_75u43")]
 layout_mode = 2
 text = "EXIT"
 
@@ -45,6 +55,6 @@ text = "EXIT"
 visible = false
 layout_mode = 1
 
-[connection signal="pressed" from="MainMenuPanel/VBoxContainer/NewGameButton" to="." method="_on_new_game_pressed"]
-[connection signal="pressed" from="MainMenuPanel/VBoxContainer/Settings" to="." method="_on_settings_pressed"]
-[connection signal="pressed" from="MainMenuPanel/VBoxContainer/ExitButton" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="MainMenuPanel/VBoxContainer/VBoxContainer/NewGame" to="." method="_on_new_game_pressed"]
+[connection signal="pressed" from="MainMenuPanel/VBoxContainer/VBoxContainer/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="MainMenuPanel/VBoxContainer/VBoxContainer/Exit" to="." method="_on_exit_pressed"]

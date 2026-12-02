@@ -10,8 +10,8 @@ Petit clone de Breakout fait avec **Godot 4**, pour s'entraîner sur les bases d
 
 <table align="center">
   <tr>
-    <td align="center"><img src="docs/screenshots/main_menu.png" alt="Niveau" width="220"><br><sub>Niveau</sub></td>
-    <td align="center"><img src="docs/screenshots/settings.png" alt="Power-ups" width="220"><br><sub>Power-ups</sub></td>
+    <td align="center"><img src="docs/screenshots/main_menu.png" alt="Menu principal" width="220"><br><sub>Menu principal</sub></td>
+    <td align="center"><img src="docs/screenshots/settings.png" alt="Paramètres" width="220"><br><sub>Paramètres</sub></td>
     <td align="center"><img src="docs/screenshots/level_select.png" alt="Sélection de niveau" width="220"><br><sub>Sélection de niveau</sub></td>
   </tr>
   <tr>
@@ -59,62 +59,78 @@ Chaque power-up est un fichier `.tres` : le script définit ce que fait l'effet,
 
 ```
 res://
-├── autoload/          # singletons : PlayerState, SceneManager, Settings
-├── game/              # scène de jeu : orchestre la partie (vies, victoire, power-ups)
-├── arena/             # murs, paddle, zone de mort
+├── autoload/            # singletons : PlayerState, SceneManager, Settings
+├── game/                # scène de jeu : orchestre la partie (vies, victoire, power-ups)
+├── arena/               # murs, paddle, zone de mort
 ├── entities/
 │   ├── paddle/
-│   ├── ball/          # balle + BallManager
-│   ├── brick/
+│   ├── ball/            # balle + BallManager
+│   ├── brick/           # forme, couleur, briques incassables
 │   └── powerup/
-│       └── effects/   # un script par comportement
-│       └── types/     # les power-ups du jeu : un .tres par power-up
+│       ├── effects/     # un script par comportement
+│       └── types/       # les power-ups du jeu : un .tres par power-up
 ├── levels/
-│   ├── maps/          # un niveau = un .tres décrivant la disposition des briques
-│   ├── level_data.gd
-│   ├── level_builder.gd
-│   └── level_preview  # outil de visualisation des niveaux dans l'éditeur
+│   ├── maps/            # un niveau = une scène (.tscn) avec ses briques placées dans l'éditeur
+│   ├── level.gd         # script commun à tous les niveaux (comptage des briques, statistiques)
+│   └── level_base.tscn  # scène de base dont héritent tous les niveaux (grille, zone interdite)
 ├── ui/
+│   ├── components/      # éléments d'interface réutilisables
+│   │   ├── background/  # fond en grille des menus
+│   │   ├── buttons/     # bouton de menu, bouton de sélection de niveau, bouton retour
+│   │   ├── label/       # titre en relief, blocs de statistiques
+│   │   └── level_card/  # aperçu d'un niveau avec ses statistiques
+│   ├── theme/           # thème par défaut (styles de texte partagés)
 │   ├── hud/
-│   └── menus/         # menu principal, sélection de niveau, pause, paramètres, fins de partie
-└── shared/            # sprites, sons, polices
+│   └── menus/
+│       ├── screens/     # menu principal, sélection de niveau, paramètres
+│       └── overlays/    # pause, game over, victoire
+└── shared/
+    ├── fonts/           # Inter
+    ├── sprites/         # spritesheets des briques, du paddle et des balles
+    └── audio/
 ```
 
 ## Roadmap
 
-- [x] Paddle
-- [x] Murs
-- [x] Balle (rebond selon la position sur le paddle)
-- [x] Briques
-- [x] Premier niveau
-- [x] Zone de mort + vies
-- [ ] Score + HUD
-- [x] Victoire / défaite
-- [x] Power-ups
-- [x] Menu de sélection de niveau / niveaux supplémentaires
-- [x] Paramètres (mode de contrôle) enregistrés
-- [ ] Choix de couleurs (paddle, balle, briques, fond)
-- [ ] Sons, particules, screen shake
-- [ ] Vérifier les membres privés (fonctions, variables)
-- [ ] Améliorer l'UI
-- [ ] Commenter le code
-- [ ] Gestion des erreurs
+### Gameplay
+- [x] Paddle, murs et balle (rebond selon la position sur le paddle)
+- [x] Briques (6 couleurs, briques carrées et incassables)
+- [x] Zone de mort et vies
+- [x] Victoire et défaite
+- [x] Score
+- [x] Power-ups (Large, Small, Multi-balles, Vie, Feu)
+- [x] Affichage des power-ups actifs et de leur temps restant dans le HUD
+- [ ] Effet visuel sur la balle quand un power-up la concerne
+- [ ] Paramètres de triche : taux d'apparition et choix des power-ups
 
-## TODO
+### Niveaux
+- [x] 6 niveaux créés comme scènes dans l'éditeur
+- [x] Sélection de niveau avec aperçu et statistiques
+- [ ] Éditeur de niveaux
 
-- [ ] Refacto complet : ajouter des commentaires, renommer, passer en privé les variables et fonctions internes
-- [ ] Power-ups : ajouter un effet visuel sur la balle quand l'effet la concerne
-- [ ] Power-ups : afficher dans le HUD les effets actifs et le temps restant avant leur désactivation
-- [ ] Ajouter plus de paramètres
-- [ ] Refaire le visuel des menus
-- [ ] Ajouter le score
-- [ ] Ajouter des effets sonores
-- [ ] Ajouter une section dans le HUD pour l'affichage des erreurs
-- [ ] Changement de couleur du paddle et de la balle
-- [ ] Changer le fond du menu principal
-- [ ] Ajouter des fonts personalisé
-- [ ] Système de choix de la langue
+### Interface
+- [x] Refonte des menus (menu principal, sélection de niveau, pause, écrans de fin)
+- [x] Police personnalisée
+- [ ] Section du HUD pour l'affichage des erreurs
+- [ ] Choix de la langue
+
+### Personnalisation
+- [x] Choix du mode de contrôle (souris ou clavier)
+- [ ] Choix des couleurs (paddle, balle, briques, fond)
+- [ ] Plus de paramètres
+
+### Effets
+- [ ] Sons
+- [ ] Particules
+
+### Sauvegarde
 - [ ] Persistance des paramètres
+- [ ] Meilleur score par niveau
+- [ ] Niveau completé
+
+### Code
+- [x] Refacto complet : commentaires, renommages, membres privés
+- [ ] Gestion des erreurs
 
 ## Lancer le projet
 

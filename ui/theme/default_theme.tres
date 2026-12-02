@@ -1,0 +1,50 @@
+[gd_resource type="Theme" format=3 uid="uid://dsio4cieo4cdp"]
+
+[ext_resource type="FontFile" uid="uid://c2ltr46yi5umf" path="res://shared/fonts/inter/Inter-VariableFont_opsz,wght.ttf" id="1_mcy2b"]
+
+[sub_resource type="FontVariation" id="FontVariation_mcy2b"]
+base_font = ExtResource("1_mcy2b")
+variation_opentype = {
+1869640570: 14,
+2003265652: 900
+}
+
+[sub_resource type="FontVariation" id="FontVariation_5fv0i"]
+base_font = ExtResource("1_mcy2b")
+variation_opentype = {
+1869640570: 14,
+2003265652: 600
+}
+
+[sub_resource type="FontVariation" id="FontVariation_w0row"]
+base_font = ExtResource("1_mcy2b")
+variation_opentype = {
+1869640570: 14,
+2003265652: 700
+}
+
+[sub_resource type="FontVariation" id="FontVariation_i47mx"]
+base_font = ExtResource("1_mcy2b")
+variation_opentype = {
+1869640570: 14,
+2003265652: 900
+}
+
+[resource]
+default_font_size = 14
+LevelName/base_type = &"Label"
+LevelName/colors/font_color = Color(0.98039216, 0.9647059, 0.93333334, 1)
+LevelName/font_sizes/font_size = 30
+LevelName/fonts/font = SubResource("FontVariation_mcy2b")
+StatTitle/base_type = &"Label"
+StatTitle/colors/font_color = Color(0.5882353, 0.59607846, 0.64705884, 1)
+StatTitle/font_sizes/font_size = 14
+StatTitle/fonts/font = SubResource("FontVariation_5fv0i")
+StatValue/base_type = &"Label"
+StatValue/colors/font_color = Color(1, 0.9137255, 0.76862746, 1)
+StatValue/font_sizes/font_size = 18
+StatValue/fonts/font = SubResource("FontVariation_w0row")
+StatValueLarge/base_type = &"Label"
+StatValueLarge/colors/font_color = Color(0.98039216, 0.9647059, 0.93333334, 1)
+StatValueLarge/font_sizes/font_size = 48
+StatValueLarge/fonts/font = SubResource("FontVariation_i47mx")

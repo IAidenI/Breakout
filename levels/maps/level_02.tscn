@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://bt0dk0t3wdskm" path="res://entities/brick/brick.tscn" id="2_sr5tm"]
 
 [node name="Level_02" unique_id=1335221760 instance=ExtResource("1_cq1dm")]
+display_name = "PYRAMID"
+number = 2
 
 [node name="Row1" type="Node2D" parent="." index="0" unique_id=1919767139]
 

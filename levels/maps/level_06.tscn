@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://bt0dk0t3wdskm" path="res://entities/brick/brick.tscn" id="2_xq16i"]
 
 [node name="Level_06" unique_id=1335221760 instance=ExtResource("1_tq0i3")]
+display_name = "CORRIDORS"
+number = 6
 
 [node name="Row1" type="Node2D" parent="." index="0" unique_id=1515356563]
 

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bt0dk0t3wdskm"]
 
-[ext_resource type="Texture2D" uid="uid://7p7l47nytvx2" path="res://entities/brick/bricks.png" id="1_7vk2c"]
+[ext_resource type="Texture2D" uid="uid://7p7l47nytvx2" path="res://shared/sprites/bricks.png" id="1_7vk2c"]
 [ext_resource type="Script" uid="uid://dnjm34ch1a0i5" path="res://entities/brick/brick.gd" id="1_adoy5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_adoy5"]

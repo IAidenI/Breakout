@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://dd03gg43jjjqp"]
+
+[ext_resource type="Script" uid="uid://butkuk3e0crjy" path="res://ui/components/buttons/menu_action_button/menu_action_button.gd" id="1_llvxk"]
+[ext_resource type="FontFile" uid="uid://c2ltr46yi5umf" path="res://shared/fonts/inter/Inter-VariableFont_opsz,wght.ttf" id="2_idw6u"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_idw6u"]
+load_path = "res://.godot/imported/bricks.png-e796ff90200b08777dbfa703914dbf69.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_adoy5"]
+resource_local_to_scene = true
+atlas = SubResource("CompressedTexture2D_idw6u")
+region = Rect2(96, 32, 16, 16)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_evcbc"]
+
+[sub_resource type="FontVariation" id="FontVariation_idw6u"]
+base_font = ExtResource("2_idw6u")
+variation_opentype = {
+1869640570: 14,
+2003265652: 700
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_7idob"]
+resource_local_to_scene = true
+font = SubResource("FontVariation_idw6u")
+font_size = 24
+font_color = Color(0.5882353, 0.59607846, 0.64705884, 1)
+shadow_color = Color(0.02745098, 0.02745098, 0.050980393, 0)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_llvxk"]
+load_path = "res://.godot/imported/bricks.png-e796ff90200b08777dbfa703914dbf69.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t5k2v"]
+resource_local_to_scene = true
+atlas = SubResource("CompressedTexture2D_llvxk")
+region = Rect2(96, 32, 16, 16)
+
+[node name="MenuActionButton" type="HBoxContainer" unique_id=1797289476]
+offset_right = 40.0
+offset_bottom = 40.0
+size_flags_horizontal = 4
+theme_override_constants/separation = 20
+script = ExtResource("1_llvxk")
+
+[node name="Left" type="TextureRect" parent="." unique_id=493275939]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = SubResource("AtlasTexture_adoy5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Button" type="Button" parent="." unique_id=1608164240]
+custom_minimum_size = Vector2(63, 30)
+layout_mode = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_evcbc")
+flat = true
+
+[node name="Label" type="Label" parent="Button" unique_id=468306309]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Label"
+label_settings = SubResource("LabelSettings_7idob")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Right" type="TextureRect" parent="." unique_id=1197695608]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = SubResource("AtlasTexture_t5k2v")
+expand_mode = 1
+stretch_mode = 5

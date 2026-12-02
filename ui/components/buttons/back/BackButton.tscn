@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://bl50hhcm0kyjx"]
+
+[ext_resource type="Script" uid="uid://cumx2h5us7y5n" path="res://ui/components/buttons/back/back_button.gd" id="1_bm2u1"]
+[ext_resource type="FontFile" uid="uid://c2ltr46yi5umf" path="res://shared/fonts/inter/Inter-VariableFont_opsz,wght.ttf" id="1_fwpv1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_owcsk"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_idw6u"]
+load_path = "res://.godot/imported/bricks.png-e796ff90200b08777dbfa703914dbf69.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bm2u1"]
+resource_local_to_scene = true
+atlas = SubResource("CompressedTexture2D_idw6u")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="FontVariation" id="FontVariation_idw6u"]
+base_font = ExtResource("1_fwpv1")
+variation_opentype = {
+1869640570: 14,
+2003265652: 700
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_rx44v"]
+resource_local_to_scene = true
+font = SubResource("FontVariation_idw6u")
+font_size = 24
+shadow_color = Color(0.02745098, 0.02745098, 0.050980393, 1)
+shadow_offset = Vector2(0, 3)
+
+[node name="BackButton" type="Button" unique_id=193408893]
+custom_minimum_size = Vector2(63, 30)
+offset_left = 52.0
+offset_right = 115.0
+offset_bottom = 32.0
+theme_override_styles/focus = SubResource("StyleBoxEmpty_owcsk")
+flat = true
+script = ExtResource("1_bm2u1")
+
+[node name="Content" type="HBoxContainer" parent="." unique_id=1288179624]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Content" unique_id=2139703542]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("AtlasTexture_bm2u1")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Content" unique_id=25100494]
+layout_mode = 2
+text = "Label"
+label_settings = SubResource("LabelSettings_rx44v")
+horizontal_alignment = 1
+vertical_alignment = 1

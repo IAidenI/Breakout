@@ -8,7 +8,7 @@ extends Node2D
 
 #region Constants
 const _POWERUP_SCENE := preload("res://entities/powerup/powerup.tscn")
-const _POWERUP_RATE: float = 1.0
+const _POWERUP_RATE: float = 0.5
 #endregion
 
 
@@ -87,6 +87,7 @@ func _connect_signals() -> void:
 func _end_game(screen: Control) -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	screen.visible = true
+	screen.show_results(_level, PlayerState.score)
 	$CanvasLayer/Pause.set_process_unhandled_input(false)
 	get_tree().paused = true
 

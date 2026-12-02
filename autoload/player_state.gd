@@ -40,6 +40,8 @@ var score := 0:
 	set(value):
 		score = value
 		score_changed.emit(score)
+
+var completed_levels: Array[int]
 #endregion
 
 

@@ -44,7 +44,7 @@ func _pause() -> void:
 
 
 #region Réaction aux signaux
-func _on_resume_pressed() -> void:
+func _on_resume_button_pressed() -> void:
 	_pause()
 
 func _on_retry_button_pressed() -> void:
@@ -57,7 +57,7 @@ func _on_settings_button_pressed() -> void:
 func _on_main_menu_button_pressed() -> void:
 	main_menu_requested.emit()
 
-func _on_exit_pressed() -> void:
+func _on_exit_button_pressed() -> void:
 	get_tree().quit()
 
 func _on_settings_closed() -> void:

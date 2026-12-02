@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://dsv43p6yub4r3"]
+
+[ext_resource type="FontFile" uid="uid://c2ltr46yi5umf" path="res://shared/fonts/inter/Inter-VariableFont_opsz,wght.ttf" id="1_fqgix"]
+[ext_resource type="Script" uid="uid://dy5ncuvu1rq1x" path="res://ui/components/buttons/level_select/level_select_button.gd" id="1_nmm1q"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_idw6u"]
+load_path = "res://.godot/imported/bricks.png-e796ff90200b08777dbfa703914dbf69.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nmm1q"]
+resource_local_to_scene = true
+atlas = SubResource("CompressedTexture2D_idw6u")
+region = Rect2(96, 32, 16, 16)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_elaj1"]
+
+[sub_resource type="FontVariation" id="FontVariation_idw6u"]
+base_font = ExtResource("1_fqgix")
+variation_opentype = {
+1869640570: 14,
+2003265652: 700
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_nmm1q"]
+resource_local_to_scene = true
+font = SubResource("FontVariation_idw6u")
+font_size = 24
+font_color = Color(0.27450982, 0.27450982, 0.33333334, 1)
+shadow_color = Color(0.02745098, 0.02745098, 0.050980393, 0)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_vsvcf"]
+resource_local_to_scene = true
+font = SubResource("FontVariation_idw6u")
+font_size = 24
+font_color = Color(0.5882353, 0.59607846, 0.64705884, 1)
+shadow_color = Color(0.02745098, 0.02745098, 0.050980393, 0)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_llvxk"]
+load_path = "res://.godot/imported/bricks.png-e796ff90200b08777dbfa703914dbf69.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0rwum"]
+resource_local_to_scene = true
+atlas = SubResource("CompressedTexture2D_llvxk")
+region = Rect2(112, 16, 16, 16)
+
+[node name="LevelSelectButton" type="HBoxContainer" unique_id=255552494]
+size_flags_horizontal = 0
+theme_override_constants/separation = 20
+script = ExtResource("1_nmm1q")
+
+[node name="Selected" type="TextureRect" parent="." unique_id=1159491003]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = SubResource("AtlasTexture_nmm1q")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Button" type="Button" parent="." unique_id=60572845]
+custom_minimum_size = Vector2(117, 30)
+layout_mode = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_elaj1")
+flat = true
+
+[node name="Content" type="HBoxContainer" parent="Button" unique_id=1141984571]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+
+[node name="ID" type="Label" parent="Button/Content" unique_id=1681643319]
+layout_mode = 2
+text = "ID"
+label_settings = SubResource("LabelSettings_nmm1q")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Text" type="Label" parent="Button/Content" unique_id=1044812771]
+layout_mode = 2
+text = "Label"
+label_settings = SubResource("LabelSettings_vsvcf")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Cleared" type="TextureRect" parent="." unique_id=1165386463]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_vertical = 4
+texture = SubResource("AtlasTexture_0rwum")
+expand_mode = 1
+stretch_mode = 5

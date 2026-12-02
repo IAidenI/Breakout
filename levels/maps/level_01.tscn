@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://bt0dk0t3wdskm" path="res://entities/brick/brick.tscn" id="2_ds8nd"]
 
 [node name="Level_01" unique_id=1335221760 instance=ExtResource("1_aa7sl")]
+display_name = "WARM-UP"
+number = 1
 
 [node name="Row1" type="Node2D" parent="." index="0" unique_id=296246536]
 

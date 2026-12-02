@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bkpgn4wylsfsn"]
+
+[ext_resource type="Script" uid="uid://c4gtuinj2kpoy" path="res://ui/components/label/rainbow_title/RainbowTitle.gd" id="1_eddfh"]
+[ext_resource type="FontFile" uid="uid://c2ltr46yi5umf" path="res://shared/fonts/inter/Inter-VariableFont_opsz,wght.ttf" id="1_s7esa"]
+
+[sub_resource type="FontVariation" id="FontVariation_32qto"]
+base_font = ExtResource("1_s7esa")
+variation_opentype = {
+1869640570: 14,
+2003265652: 900
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_lbyt6"]
+font = SubResource("FontVariation_32qto")
+font_size = 104
+font_color = Color(0.98039216, 0.9647059, 0.93333334, 1)
+
+[node name="RainbowTitle" type="Control" unique_id=909874779]
+custom_minimum_size = Vector2(306, 151)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 282.0
+offset_bottom = 127.0
+size_flags_horizontal = 4
+script = ExtResource("1_eddfh")
+label_settings = SubResource("LabelSettings_lbyt6")

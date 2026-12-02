@@ -14,16 +14,16 @@ const _HOLD_OFFSET      := Vector2(0, -15)
 #endregion
 
 
+#region Etat public
+## Si vrai, la balle détruit les briques d'un coup et les traverse sans rebondir.
+var is_on_fire := false
+#endregion
+
+
 #region Etat privé
 enum State { HELD, MOVING }
 var _state := State.HELD
 var _holder: Node2D
-#endregion
-
-
-#region Etat public
-## Si vrai, la balle détruit les briques d'un coup et les traverse sans rebondir.
-var is_on_fire := false
 #endregion
 
 
