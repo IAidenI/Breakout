@@ -1,0 +1,147 @@
+[gd_scene format=3 uid="uid://b16t72nwbifj7"]
+
+[ext_resource type="PackedScene" uid="uid://bkpgn4wylsfsn" path="res://ui/components/label/rainbow_title/RainbowTitle.tscn" id="1_o58xy"]
+[ext_resource type="Script" uid="uid://oagkah4im6nu" path="res://ui/menus/screens/color_select/color_select.gd" id="1_pkcsl"]
+[ext_resource type="FontFile" uid="uid://c2ltr46yi5umf" path="res://shared/fonts/inter/Inter-VariableFont_opsz,wght.ttf" id="2_28b4p"]
+[ext_resource type="Texture2D" uid="uid://bddiqau34qi60" path="res://shared/sprites/ball.png" id="3_i34ye"]
+[ext_resource type="Texture2D" uid="uid://oqn4eiubf4n1" path="res://shared/sprites/paddle.png" id="4_v4f6c"]
+[ext_resource type="PackedScene" uid="uid://cx65orwsq7t7g" path="res://ui/components/cycle_selector.tscn" id="5_6kn28"]
+[ext_resource type="Texture2D" uid="uid://calwstwj7q0c6" path="res://shared/sprites/Backround_Tiles.png" id="7_f6i76"]
+
+[sub_resource type="FontVariation" id="FontVariation_32qto"]
+base_font = ExtResource("2_28b4p")
+variation_opentype = {
+1869640570: 14,
+2003265652: 900
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_i34ye"]
+font = SubResource("FontVariation_32qto")
+font_size = 52
+font_color = Color(0.98039216, 0.9647059, 0.93333334, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6kn28"]
+atlas = ExtResource("7_f6i76")
+region = Rect2(0, 0, 32, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_28b4p"]
+atlas = ExtResource("3_i34ye")
+region = Rect2(0, 0, 11, 11)
+
+[node name="ColorSelect" type="Control" unique_id=870608744]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pkcsl")
+
+[node name="Content" type="CenterContainer" parent="." unique_id=473378118]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Layout" type="VBoxContainer" parent="Content" unique_id=375632638]
+layout_mode = 2
+theme_override_constants/separation = 80
+
+[node name="Title" parent="Content/Layout" unique_id=909874779 instance=ExtResource("1_o58xy")]
+custom_minimum_size = Vector2(419, 88)
+layout_mode = 2
+text = "SELECT COLOR"
+label_settings = SubResource("LabelSettings_i34ye")
+
+[node name="Selector" type="MarginContainer" parent="Content/Layout" unique_id=238193426]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="BackgroundSelector" parent="Content/Layout/Selector" unique_id=746519603 instance=ExtResource("5_6kn28")]
+layout_mode = 2
+
+[node name="Background" type="TextureRect" parent="Content/Layout/Selector/BackgroundSelector/Content" parent_id_path=PackedInt32Array(746519603, 1697866447) index="0" unique_id=613168482]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -48.0
+offset_right = 20.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(4, 4)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = SubResource("AtlasTexture_6kn28")
+
+[node name="Entities" type="VBoxContainer" parent="Content/Layout/Selector" unique_id=818478933]
+layout_mode = 2
+size_flags_horizontal = 6
+mouse_filter = 2
+theme_override_constants/separation = 100
+
+[node name="BallSelector" parent="Content/Layout/Selector/Entities" unique_id=1864748044 instance=ExtResource("5_6kn28")]
+layout_mode = 2
+count = 6
+
+[node name="Ball" type="TextureRect" parent="Content/Layout/Selector/Entities/BallSelector/Content" parent_id_path=PackedInt32Array(1864748044, 1697866447) index="0" unique_id=975003933]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -5.5
+offset_top = -5.5
+offset_right = 5.5
+offset_bottom = 5.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(4, 4)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+size_flags_horizontal = 4
+texture = SubResource("AtlasTexture_28b4p")
+
+[node name="PaddleSelector" parent="Content/Layout/Selector/Entities" unique_id=396580451 instance=ExtResource("5_6kn28")]
+layout_mode = 2
+count = 6
+
+[node name="Paddle" type="NinePatchRect" parent="Content/Layout/Selector/Entities/PaddleSelector/Content" parent_id_path=PackedInt32Array(396580451, 1697866447) index="0" unique_id=147003109]
+custom_minimum_size = Vector2(32, 10)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -5.0
+offset_right = 16.0
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(4, 4)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+size_flags_horizontal = 4
+texture = ExtResource("4_v4f6c")
+region_rect = Rect2(43, 0, 11, 9)
+patch_margin_left = 4
+patch_margin_right = 4
+
+[node name="BackButton" type="Button" parent="." unique_id=484977330]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "BACK"
+
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
+
+[editable path="Content/Layout/Selector/BackgroundSelector"]
+[editable path="Content/Layout/Selector/Entities/BallSelector"]
+[editable path="Content/Layout/Selector/Entities/PaddleSelector"]

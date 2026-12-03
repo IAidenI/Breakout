@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://kgxtdpmyki2o"
-path="res://.godot/imported/Paddle_Parts.png-ecfb7e66f29d9fca6c4a2984b0553ee3.ctex"
+uid="uid://oqn4eiubf4n1"
+path="res://.godot/imported/paddle.png-8e56cc875da0623d3c25addf9e3b7074.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://entities/paddle/Paddle_Parts.png"
-dest_files=["res://.godot/imported/Paddle_Parts.png-ecfb7e66f29d9fca6c4a2984b0553ee3.ctex"]
+source_file="res://shared/sprites/paddle.png"
+dest_files=["res://.godot/imported/paddle.png-8e56cc875da0623d3c25addf9e3b7074.ctex"]
 
 [params]
 

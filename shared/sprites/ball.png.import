@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://byat5mw8vdkou"
-path="res://.godot/imported/paddles_and_balls.png-d9ecbb518d3aa48ccf67764a1c1487a3.ctex"
+uid="uid://bddiqau34qi60"
+path="res://.godot/imported/ball.png-426a3d415b9202f6217a29121a2e6fa0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://shared/sprites/paddles_and_balls.png"
-dest_files=["res://.godot/imported/paddles_and_balls.png-d9ecbb518d3aa48ccf67764a1c1487a3.ctex"]
+source_file="res://shared/sprites/ball.png"
+dest_files=["res://.godot/imported/ball.png-426a3d415b9202f6217a29121a2e6fa0.ctex"]
 
 [params]
 

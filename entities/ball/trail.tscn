@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://oq8s5wm8qp5g"]
+
+[ext_resource type="Texture2D" uid="uid://bddiqau34qi60" path="res://shared/sprites/ball.png" id="1_wm8gw"]
+[ext_resource type="Script" uid="uid://vmg7mr6s3xh6" path="res://entities/ball/trail.gd" id="2_gdtvo"]
+
+[node name="Trail" type="Sprite2D" unique_id=1203468749]
+texture = ExtResource("1_wm8gw")
+region_enabled = true
+region_rect = Rect2(16, 0, 11, 11)
+script = ExtResource("2_gdtvo")

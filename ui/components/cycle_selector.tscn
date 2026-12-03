@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cx65orwsq7t7g"]
+
+[ext_resource type="Script" uid="uid://cu2yv43krwmo" path="res://ui/components/cycle_selector.gd" id="1_yna1g"]
+
+[node name="CycleSelector" type="HBoxContainer" unique_id=1864748044]
+theme_override_constants/separation = 100
+script = ExtResource("1_yna1g")
+
+[node name="PreviousButton" type="Button" parent="." unique_id=1460352293]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+text = "<"
+
+[node name="Content" type="Control" parent="." unique_id=1697866447]
+custom_minimum_size = Vector2(128, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="NextButton" type="Button" parent="." unique_id=1691299610]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+text = ">"

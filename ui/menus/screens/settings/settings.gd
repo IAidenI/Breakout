@@ -12,12 +12,21 @@ signal closed
 #endregion
 
 
+#region Références aux nœuds
+@onready var _settings     := $SettingsPanel
+@onready var _color_select := $ColorSelect
+@onready var _check_button := $SettingsPanel/VBoxContainer/HBoxContainer/CheckButton
+#endregion
+
+
 #region Cycle de vie
 func _ready() -> void:
+	_color_select.closed.connect(_on_color_select_closed)
+	
 	if Settings.move_mode == Settings.MoveMode.MOUSE:
-		$SettingsPanel/VBoxContainer/HBoxContainer/CheckButton.button_pressed = false
+		_check_button.button_pressed = false
 	elif Settings.move_mode == Settings.MoveMode.KEYBOARD:
-		$SettingsPanel/VBoxContainer/HBoxContainer/CheckButton.button_pressed = true
+		_check_button.button_pressed = true
 #endregion
 
 
@@ -25,6 +34,14 @@ func _ready() -> void:
 func _on_check_button_toggled(toggled_on: bool) -> void:
 	Settings.move_mode = Settings.MoveMode.KEYBOARD if toggled_on else Settings.MoveMode.MOUSE
 
+func _on_color_button_pressed() -> void:
+	_color_select.show()
+	_settings.hide()
+
 func _on_back_button_pressed() -> void:
 	closed.emit()
+
+func _on_color_select_closed() -> void:
+	_color_select.hide()
+	_settings.show()
 #endregion

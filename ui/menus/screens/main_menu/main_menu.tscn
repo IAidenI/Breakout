@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://c2d3o5h5s8ak7" path="res://ui/components/background/Background.tscn" id="2_32qto"]
 [ext_resource type="PackedScene" uid="uid://dd03gg43jjjqp" path="res://ui/components/buttons/menu_action_button/menu_action_button.tscn" id="2_75u43"]
 [ext_resource type="PackedScene" uid="uid://bkpgn4wylsfsn" path="res://ui/components/label/rainbow_title/RainbowTitle.tscn" id="2_lbyt6"]
+[ext_resource type="PackedScene" uid="uid://b16t72nwbifj7" path="res://ui/menus/screens/color_select/color_select.tscn" id="6_6613i"]
 
 [node name="MainMenu" type="Control" unique_id=43607313]
 layout_mode = 3
@@ -52,6 +53,10 @@ layout_mode = 2
 text = "EXIT"
 
 [node name="Settings" parent="." unique_id=1549774057 instance=ExtResource("2_3np11")]
+visible = false
+layout_mode = 1
+
+[node name="ColorSelect" parent="." unique_id=870608744 instance=ExtResource("6_6613i")]
 visible = false
 layout_mode = 1
 

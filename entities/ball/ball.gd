@@ -11,6 +11,13 @@ const _LAUNCH_ANGLE     := 10.0
 const _SPEED            := 250.0
 const _MAX_BOUNCE_ANGLE := 60.0
 const _HOLD_OFFSET      := Vector2(0, -15)
+
+const _SPRITE_START := Vector2.ZERO
+const _SPRITE_SIZE  := Vector2(11.0, 11.0)
+const _SPRITE_STEP  := 16
+
+## Nombre de couleurs de balle disponibles dans la spritesheet.
+const COLOR_COUNT   := 6
 #endregion
 
 
@@ -27,7 +34,17 @@ var _holder: Node2D
 #endregion
 
 
+#region Références aux nœuds
+@onready var _sprite := $Sprite2D
+#endregion
+
+
 #region Cycle de vie
+func _ready() -> void:
+	_sprite.region_rect = get_region_for(Settings.ball_selected)
+	
+	Settings.ball_selected_changed.connect(_on_color_changed)
+
 func _physics_process(delta: float) -> void:
 	# Attend que la balle soit en mouvement
 	if _state == State.HELD:
@@ -94,7 +111,15 @@ func launch_in(direction: Vector2) -> void:
 ## [code]true[/code] si la balle bouge, [code]false[/code] si elle est accrochée.
 func is_moving() -> bool:
 	return true if _state == State.MOVING else false
-#endregion
+
+## Renvoie la région de la balle d'une couleur donnée dans sa spritesheet.[br][br]
+## [b]Params[/b][br]
+## - [param color] : index de la couleur, de 0 à [constant COLOR_COUNT] - 1.[br][br]
+## [b]Return[/b][br]
+## La région de la balle.
+static func get_region_for(color: int) -> Rect2:
+	return Rect2(_SPRITE_START + Vector2(0, color * _SPRITE_STEP), _SPRITE_SIZE)
+#endregion 
 
 
 #region Logique interne
@@ -109,4 +134,10 @@ func _bounce_on_paddle(paddle: Paddle, collision: KinematicCollision2D) -> void:
 	# Centre du paddle : tout droit. Bords : jusqu'à MAX_BOUNCE_ANGLE de chaque côté.
 	var angle: float = deg_to_rad(offset * _MAX_BOUNCE_ANGLE)
 	velocity         = Vector2.UP.rotated(angle) * velocity.length()
+#endregion
+
+
+#region Réaction aux signaux
+func _on_color_changed(ball_select: int) -> void:
+	_sprite.region_rect = get_region_for(ball_select)
 #endregion

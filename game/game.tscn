@@ -1,15 +1,9 @@
 [gd_scene format=4 uid="uid://b50esatj28uku"]
 
 [ext_resource type="Script" uid="uid://jf78vhuwxxxg" path="res://game/game.gd" id="1_lx3aj"]
-[ext_resource type="Script" uid="uid://5vqjg3tvkltb" path="res://entities/powerup/effects/powerup_effect.gd" id="2_hb504"]
-[ext_resource type="Texture2D" uid="uid://calwstwj7q0c6" path="res://game/Backround_Tiles.png" id="3_dp3pf"]
-[ext_resource type="Resource" uid="uid://rvw8xcaixmuu" path="res://entities/powerup/types/fire.tres" id="3_ee6o4"]
-[ext_resource type="Resource" uid="uid://buqfavhytdtt6" path="res://entities/powerup/types/large.tres" id="4_4cobl"]
+[ext_resource type="Texture2D" uid="uid://calwstwj7q0c6" path="res://shared/sprites/Backround_Tiles.png" id="3_dp3pf"]
 [ext_resource type="PackedScene" uid="uid://kgnuerqbsbmh" path="res://arena/arena.tscn" id="4_ioaqv"]
-[ext_resource type="Resource" uid="uid://bhi2o8vu06h04" path="res://entities/powerup/types/life.tres" id="5_ln7ps"]
-[ext_resource type="Resource" uid="uid://cvah6pjkq7tcx" path="res://entities/powerup/types/small.tres" id="6_pxxsx"]
 [ext_resource type="PackedScene" uid="uid://b7x4ev550oke6" path="res://ui/hud/hud.tscn" id="7_frwyw"]
-[ext_resource type="Resource" uid="uid://5v3umjg70ihp" path="res://entities/powerup/types/split.tres" id="7_u8s88"]
 [ext_resource type="PackedScene" uid="uid://cofmc56tb7mtx" path="res://ui/menus/overlays/game_over/game_over.tscn" id="8_yyxey"]
 [ext_resource type="PackedScene" uid="uid://hcu78plsyfs0" path="res://ui/menus/overlays/victory/victory.tscn" id="9_tv0fx"]
 [ext_resource type="Script" uid="uid://dyy0p54q2y4ny" path="res://entities/ball/ball_manager.gd" id="10_b686c"]
@@ -34,7 +28,6 @@ sources/0 = SubResource("TileSetAtlasSource_4dugh")
 
 [node name="Game" type="Node2D" unique_id=2023419297]
 script = ExtResource("1_lx3aj")
-powerup_effects = Array[ExtResource("2_hb504")]([ExtResource("3_ee6o4"), ExtResource("4_4cobl"), ExtResource("5_ln7ps"), ExtResource("6_pxxsx"), ExtResource("7_u8s88")])
 
 [node name="Background" type="TileMapLayer" parent="." unique_id=751900887]
 position = Vector2(0, -24)
